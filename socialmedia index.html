@@ -1,0 +1,1834 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI Growth OS — Auto Social Media Optimizer</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;1,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+<style>
+:root {
+  --bg-void: #04040a;
+  --bg-base: #080810;
+  --bg-surface: #0f0f1c;
+  --bg-raised: #16162a;
+  --bg-hover: #1e1e34;
+  --border: rgba(255,255,255,0.07);
+  --border-mid: rgba(255,255,255,0.12);
+  --border-glow: rgba(120,80,255,0.35);
+  --text-primary: #eeecff;
+  --text-secondary: #7e7a9e;
+  --text-muted: #3e3c5a;
+  --accent-purple: #7c5cfc;
+  --accent-violet: #a78bfa;
+  --accent-teal: #2dd4bf;
+  --accent-coral: #f97316;
+  --accent-pink: #ec4899;
+  --accent-green: #4ade80;
+  --accent-gold: #fbbf24;
+  --glow-purple: rgba(124,92,252,0.14);
+  --glow-teal: rgba(45,212,191,0.1);
+  --sidebar-w: 250px;
+  --transition: 0.18s cubic-bezier(0.4,0,0.2,1);
+
+  /* Platform colors */
+  --ig: #e1306c;
+  --li: #0077b5;
+  --tw: #1da1f2;
+  --yt: #ff0000;
+  --tt: #ff0050;
+  --fb: #1877f2;
+  --pi: #e60023;
+  --sc: #fffc00;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html,body{height:100%;background:var(--bg-void);color:var(--text-primary);font-family:'DM Sans',sans-serif;font-size:15px;line-height:1.6;overflow-x:hidden;}
+
+/* ═══════ AUTH ═══════ */
+#auth-screen{min-height:100vh;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;}
+.auth-nebula{position:absolute;inset:0;background:
+  radial-gradient(ellipse 70% 50% at 15% 30%,rgba(124,92,252,0.14) 0%,transparent 60%),
+  radial-gradient(ellipse 50% 40% at 85% 70%,rgba(45,212,191,0.09) 0%,transparent 60%),
+  radial-gradient(ellipse 40% 60% at 50% 100%,rgba(236,72,153,0.07) 0%,transparent 50%);
+  pointer-events:none;}
+.auth-grid{position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,0.018) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,0.018) 1px,transparent 1px);background-size:44px 44px;pointer-events:none;}
+.auth-card{position:relative;width:100%;max-width:430px;padding:40px 38px;background:rgba(15,15,28,0.92);border:1px solid var(--border-mid);border-radius:24px;backdrop-filter:blur(24px);box-shadow:0 0 80px rgba(124,92,252,0.1),0 40px 80px rgba(0,0,0,0.5);}
+.auth-brand{text-align:center;margin-bottom:28px;}
+.auth-brand .orb{width:54px;height:54px;background:linear-gradient(135deg,var(--accent-purple),var(--accent-teal));border-radius:18px;display:inline-flex;align-items:center;justify-content:center;font-size:26px;margin-bottom:10px;box-shadow:0 8px 24px rgba(124,92,252,0.3);}
+.auth-brand h1{font-family:'Syne',sans-serif;font-size:23px;font-weight:800;background:linear-gradient(135deg,var(--text-primary),var(--accent-violet));-webkit-background-clip:text;-webkit-text-fill-color:transparent;}
+.auth-brand p{font-size:13px;color:var(--text-secondary);margin-top:4px;}
+.auth-tabs{display:flex;background:var(--bg-surface);border-radius:12px;padding:4px;margin-bottom:24px;}
+.auth-tab{flex:1;padding:9px;text-align:center;font-size:13px;font-weight:500;border-radius:9px;cursor:pointer;transition:var(--transition);color:var(--text-secondary);border:none;background:transparent;}
+.auth-tab.active{background:var(--bg-raised);color:var(--text-primary);box-shadow:0 2px 10px rgba(0,0,0,0.3);}
+.fg{margin-bottom:15px;}
+.fg label{display:block;font-size:11.5px;font-weight:600;color:var(--text-secondary);margin-bottom:6px;text-transform:uppercase;letter-spacing:.6px;}
+.fi{width:100%;padding:11px 14px;background:var(--bg-surface);border:1px solid var(--border);border-radius:9px;color:var(--text-primary);font-family:'DM Sans',sans-serif;font-size:14px;outline:none;transition:var(--transition);}
+.fi:focus{border-color:var(--accent-purple);box-shadow:0 0 0 3px rgba(124,92,252,0.15);}
+.fi::placeholder{color:var(--text-muted);}
+.btn-auth{width:100%;padding:13px;background:linear-gradient(135deg,var(--accent-purple),#6047d4);border:none;border-radius:9px;color:#fff;font-family:'DM Sans',sans-serif;font-size:14px;font-weight:600;cursor:pointer;transition:var(--transition);}
+.btn-auth:hover{transform:translateY(-1px);box-shadow:0 10px 28px rgba(124,92,252,0.38);}
+.auth-hint{margin-top:14px;padding:12px 14px;background:rgba(45,212,191,0.07);border:1px solid rgba(45,212,191,0.18);border-radius:9px;font-size:12px;color:var(--accent-teal);text-align:center;}
+
+/* ═══════ APP ═══════ */
+#app{display:none;min-height:100vh;}
+.layout{display:flex;min-height:100vh;}
+
+/* ═══════ SIDEBAR ═══════ */
+.sidebar{width:var(--sidebar-w);min-height:100vh;background:rgba(8,8,16,0.97);border-right:1px solid var(--border);display:flex;flex-direction:column;position:fixed;left:0;top:0;bottom:0;z-index:100;backdrop-filter:blur(20px);transition:transform .3s ease;}
+.sb-logo{padding:20px 18px 16px;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:10px;}
+.sb-orb{width:34px;height:34px;background:linear-gradient(135deg,var(--accent-purple),var(--accent-teal));border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:16px;flex-shrink:0;}
+.sb-brand{font-family:'Syne',sans-serif;font-size:15px;font-weight:800;background:linear-gradient(135deg,var(--text-primary),var(--accent-violet));-webkit-background-clip:text;-webkit-text-fill-color:transparent;}
+.sb-tag{font-size:9.5px;color:var(--text-muted);}
+.sb-nav{flex:1;padding:10px 8px;overflow-y:auto;}
+.nav-label{font-size:10px;font-weight:700;color:var(--text-muted);letter-spacing:1px;text-transform:uppercase;padding:8px 10px 4px;margin-top:4px;}
+.ni{display:flex;align-items:center;gap:9px;padding:9px 10px;border-radius:8px;cursor:pointer;transition:var(--transition);color:var(--text-secondary);font-size:13.5px;margin-bottom:1px;border:1px solid transparent;}
+.ni:hover{background:var(--bg-hover);color:var(--text-primary);border-color:var(--border);}
+.ni.active{background:var(--glow-purple);color:var(--text-primary);border-color:var(--border-glow);}
+.ni-icon{width:18px;height:18px;display:flex;align-items:center;justify-content:center;font-size:14px;flex-shrink:0;}
+.ni .badge{margin-left:auto;font-size:9px;font-weight:700;padding:2px 7px;background:linear-gradient(135deg,var(--accent-coral),var(--accent-pink));border-radius:4px;color:#fff;}
+.sb-user{padding:13px 12px;border-top:1px solid var(--border);display:flex;align-items:center;gap:10px;}
+.u-avatar{width:32px;height:32px;border-radius:50%;background:linear-gradient(135deg,var(--accent-purple),var(--accent-teal));display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;color:#fff;flex-shrink:0;}
+.u-name{font-size:13px;font-weight:500;}
+.u-plan{font-size:11px;color:var(--text-secondary);}
+.u-plan.pro{color:var(--accent-coral);}
+.btn-logout{margin-left:auto;background:transparent;border:none;color:var(--text-muted);cursor:pointer;padding:4px;font-size:13px;transition:var(--transition);}
+.btn-logout:hover{color:var(--accent-coral);}
+
+/* ═══════ MAIN ═══════ */
+.main{margin-left:var(--sidebar-w);flex:1;min-height:100vh;background:var(--bg-base);overflow-y:auto;}
+.page{display:none;padding:30px 32px;max-width:940px;}
+.page.active{display:block;}
+.ph{margin-bottom:26px;}
+.ph h2{font-family:'Syne',sans-serif;font-size:26px;font-weight:800;color:var(--text-primary);margin-bottom:5px;}
+.ph .sub{font-size:14px;color:var(--text-secondary);}
+.badges{display:flex;gap:8px;margin-top:8px;flex-wrap:wrap;}
+.bdg{font-size:11px;padding:3px 10px;border-radius:20px;font-weight:600;}
+.bdg-p{background:var(--glow-purple);color:var(--accent-violet);border:1px solid rgba(124,92,252,0.2);}
+.bdg-t{background:var(--glow-teal);color:var(--accent-teal);border:1px solid rgba(45,212,191,0.18);}
+.bdg-c{background:rgba(249,115,22,0.1);color:var(--accent-coral);border:1px solid rgba(249,115,22,0.2);}
+.bdg-g{background:rgba(74,222,128,0.1);color:var(--accent-green);border:1px solid rgba(74,222,128,0.2);}
+
+/* ═══════ CARDS ═══════ */
+.card{background:var(--bg-surface);border:1px solid var(--border);border-radius:16px;padding:22px 24px;margin-bottom:16px;}
+.card:hover{border-color:var(--border-mid);}
+.card-title{font-family:'Syne',sans-serif;font-size:14px;font-weight:700;color:var(--text-primary);margin-bottom:14px;display:flex;align-items:center;gap:8px;}
+.ct-icon{width:28px;height:28px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:14px;}
+
+/* ═══════ FORM ═══════ */
+.ig{margin-bottom:13px;}
+.il{display:block;font-size:11.5px;font-weight:600;color:var(--text-secondary);margin-bottom:6px;text-transform:uppercase;letter-spacing:.5px;}
+.if,.ta{width:100%;padding:10px 14px;background:var(--bg-raised);border:1px solid var(--border);border-radius:8px;color:var(--text-primary);font-family:'DM Sans',sans-serif;font-size:14px;outline:none;transition:var(--transition);}
+.ta{min-height:90px;resize:vertical;line-height:1.6;}
+.if:focus,.ta:focus{border-color:var(--accent-purple);box-shadow:0 0 0 3px rgba(124,92,252,0.13);}
+.if::placeholder,.ta::placeholder{color:var(--text-muted);}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+@media(max-width:580px){.row2{grid-template-columns:1fr;}}
+.btn-gen{padding:11px 22px;background:linear-gradient(135deg,var(--accent-purple),#6047d4);border:none;border-radius:8px;color:#fff;font-family:'DM Sans',sans-serif;font-size:14px;font-weight:600;cursor:pointer;transition:var(--transition);display:inline-flex;align-items:center;gap:8px;}
+.btn-gen:hover{transform:translateY(-1px);box-shadow:0 8px 24px rgba(124,92,252,0.4);}
+.btn-gen:disabled{opacity:.5;cursor:not-allowed;transform:none;}
+.btn-sec{padding:8px 15px;background:var(--bg-raised);border:1px solid var(--border);border-radius:8px;color:var(--text-secondary);font-family:'DM Sans',sans-serif;font-size:13px;cursor:pointer;transition:var(--transition);display:inline-flex;align-items:center;gap:6px;}
+.btn-sec:hover{background:var(--bg-hover);color:var(--text-primary);}
+
+/* ═══════ OUTPUT ═══════ */
+.output{display:none;margin-top:18px;animation:fadeUp .3s ease;}
+.output.on{display:block;}
+@keyframes fadeUp{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+.ob{background:var(--bg-raised);border:1px solid var(--border);border-radius:12px;padding:18px;margin-bottom:12px;position:relative;}
+.ob:hover{border-color:var(--border-mid);}
+.olabel{font-size:10px;font-weight:700;color:var(--accent-violet);text-transform:uppercase;letter-spacing:1px;margin-bottom:8px;display:flex;align-items:center;gap:5px;}
+.olabel::before{content:'';width:5px;height:5px;border-radius:50%;background:var(--accent-purple);display:inline-block;}
+.otext{font-size:14px;color:var(--text-primary);line-height:1.75;white-space:pre-wrap;}
+.cp{position:absolute;top:13px;right:13px;padding:5px 10px;background:var(--bg-surface);border:1px solid var(--border);border-radius:6px;color:var(--text-secondary);font-size:11px;font-weight:500;cursor:pointer;transition:var(--transition);display:flex;align-items:center;gap:4px;}
+.cp:hover{background:var(--bg-hover);color:var(--text-primary);}
+.cp.ok{color:var(--accent-green);border-color:rgba(74,222,128,0.3);}
+
+/* ═══════ LOADING ═══════ */
+.loader{display:none;align-items:center;gap:12px;padding:18px;color:var(--text-secondary);font-size:13px;}
+.loader.on{display:flex;}
+.dots{display:flex;gap:5px;}
+.dots span{width:7px;height:7px;border-radius:50%;background:var(--accent-purple);animation:boop 1.2s infinite;}
+.dots span:nth-child(2){animation-delay:.18s;}
+.dots span:nth-child(3){animation-delay:.36s;}
+@keyframes boop{0%,80%,100%{transform:scale(.65);opacity:.35}40%{transform:scale(1);opacity:1}}
+
+/* ═══════ DASHBOARD STATS ═══════ */
+.stats-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:13px;margin-bottom:26px;}
+.sc{background:var(--bg-surface);border:1px solid var(--border);border-radius:16px;padding:17px 19px;position:relative;overflow:hidden;transition:var(--transition);}
+.sc:hover{border-color:var(--border-mid);transform:translateY(-1px);}
+.sc::before{content:'';position:absolute;top:-18px;right:-18px;width:64px;height:64px;border-radius:50%;opacity:.08;}
+.sc.pu::before{background:var(--accent-purple);}
+.sc.te::before{background:var(--accent-teal);}
+.sc.co::before{background:var(--accent-coral);}
+.sc.pk::before{background:var(--accent-pink);}
+.sc-icon{font-size:20px;margin-bottom:9px;display:block;}
+.sc-num{font-family:'Syne',sans-serif;font-size:24px;font-weight:800;color:var(--text-primary);line-height:1;margin-bottom:3px;}
+.sc-lbl{font-size:12px;color:var(--text-secondary);}
+
+/* ═══════ SOCIAL CONNECT PAGE ═══════ */
+.platform-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:14px;margin-bottom:24px;}
+.platform-card{background:var(--bg-surface);border:1px solid var(--border);border-radius:18px;padding:22px 16px 18px;text-align:center;cursor:pointer;transition:all .22s cubic-bezier(.4,0,.2,1);position:relative;overflow:hidden;user-select:none;}
+.platform-card::before{content:'';position:absolute;inset:0;opacity:0;transition:.22s;}
+.platform-card:hover::before{opacity:.06;}
+.platform-card:hover{transform:translateY(-3px);box-shadow:0 14px 40px rgba(0,0,0,0.3);}
+.platform-card:active{transform:scale(.97);}
+.platform-card.connected{border-width:1.5px;}
+.platform-card.ig::before,.platform-card.ig:hover{border-color:rgba(225,48,108,.35);}
+.platform-card.ig::before{background:var(--ig);}
+.platform-card.li::before,.platform-card.li:hover{border-color:rgba(0,119,181,.35);}
+.platform-card.li::before{background:var(--li);}
+.platform-card.tw::before,.platform-card.tw:hover{border-color:rgba(29,161,242,.35);}
+.platform-card.tw::before{background:var(--tw);}
+.platform-card.yt::before,.platform-card.yt:hover{border-color:rgba(255,0,0,.35);}
+.platform-card.yt::before{background:var(--yt);}
+.platform-card.tt::before,.platform-card.tt:hover{border-color:rgba(255,0,80,.35);}
+.platform-card.tt::before{background:var(--tt);}
+.platform-card.fb::before,.platform-card.fb:hover{border-color:rgba(24,119,242,.35);}
+.platform-card.fb::before{background:var(--fb);}
+.platform-card.pi::before,.platform-card.pi:hover{border-color:rgba(230,0,35,.35);}
+.platform-card.pi::before{background:var(--pi);}
+.platform-card.snap::before,.platform-card.snap:hover{border-color:rgba(255,252,0,.35);}
+.platform-card.snap::before{background:var(--sc);}
+
+.pf-icon{width:52px;height:52px;border-radius:16px;margin:0 auto 12px;display:flex;align-items:center;justify-content:center;font-size:26px;transition:var(--transition);position:relative;}
+.platform-card:hover .pf-icon{transform:scale(1.08);}
+.pf-name{font-family:'Syne',sans-serif;font-size:13.5px;font-weight:700;color:var(--text-primary);margin-bottom:4px;}
+.pf-sub{font-size:11px;color:var(--text-secondary);}
+.pf-status{position:absolute;top:10px;right:10px;width:10px;height:10px;border-radius:50%;background:var(--text-muted);border:2px solid var(--bg-surface);transition:var(--transition);}
+.platform-card.connected .pf-status{background:var(--accent-green);box-shadow:0 0 6px var(--accent-green);}
+.pf-connect-btn{margin-top:12px;padding:6px 14px;border:none;border-radius:20px;font-size:11.5px;font-weight:600;cursor:pointer;transition:var(--transition);background:var(--bg-raised);color:var(--text-secondary);font-family:'DM Sans',sans-serif;}
+.platform-card:hover .pf-connect-btn{background:rgba(124,92,252,.2);color:var(--accent-violet);}
+.platform-card.connected .pf-connect-btn{background:rgba(74,222,128,.1);color:var(--accent-green);}
+
+/* ═══════ PERMISSION MODAL ═══════ */
+.modal-backdrop{position:fixed;inset:0;background:rgba(0,0,0,.75);z-index:500;display:none;align-items:center;justify-content:center;padding:16px;backdrop-filter:blur(6px);animation:fadeIn .2s ease;}
+.modal-backdrop.on{display:flex;}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+.modal{width:100%;max-width:480px;background:var(--bg-surface);border:1px solid var(--border-mid);border-radius:22px;overflow:hidden;animation:popUp .25s cubic-bezier(.34,1.56,.64,1);}
+@keyframes popUp{from{opacity:0;transform:scale(.92) translateY(12px)}to{opacity:1;transform:scale(1) translateY(0)}}
+.modal-header{padding:22px 24px 16px;position:relative;border-bottom:1px solid var(--border);}
+.modal-platform-bar{display:flex;align-items:center;gap:12px;margin-bottom:16px;}
+.modal-pf-icon{width:44px;height:44px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:22px;}
+.modal-pf-name{font-family:'Syne',sans-serif;font-size:18px;font-weight:800;color:var(--text-primary);}
+.modal-pf-name span{color:var(--text-secondary);font-size:13px;font-weight:400;display:block;margin-top:1px;}
+.modal-close{position:absolute;top:18px;right:18px;background:var(--bg-raised);border:1px solid var(--border);border-radius:8px;color:var(--text-secondary);width:30px;height:30px;display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:15px;transition:var(--transition);}
+.modal-close:hover{color:var(--text-primary);background:var(--bg-hover);}
+.perm-list{padding:0 24px 16px;}
+.perm-item{display:flex;align-items:flex-start;gap:12px;padding:12px 0;border-bottom:1px solid var(--border);}
+.perm-item:last-child{border-bottom:none;}
+.perm-icon{width:36px;height:36px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:17px;flex-shrink:0;}
+.perm-title{font-size:13.5px;font-weight:500;color:var(--text-primary);}
+.perm-desc{font-size:12px;color:var(--text-secondary);margin-top:1px;}
+.modal-form{padding:16px 24px 20px;border-top:1px solid var(--border);}
+.modal-form .il{font-size:11.5px;}
+.modal-actions{display:flex;gap:10px;margin-top:14px;}
+.btn-allow{flex:1;padding:11px;background:linear-gradient(135deg,var(--accent-purple),#6047d4);border:none;border-radius:9px;color:#fff;font-size:14px;font-weight:600;cursor:pointer;transition:var(--transition);font-family:'DM Sans',sans-serif;}
+.btn-allow:hover{box-shadow:0 8px 22px rgba(124,92,252,.4);transform:translateY(-1px);}
+.btn-deny{padding:11px 18px;background:var(--bg-raised);border:1px solid var(--border);border-radius:9px;color:var(--text-secondary);font-size:14px;cursor:pointer;transition:var(--transition);font-family:'DM Sans',sans-serif;}
+.btn-deny:hover{background:var(--bg-hover);color:var(--text-primary);}
+.modal-safety{font-size:11px;color:var(--text-muted);text-align:center;margin-top:10px;display:flex;align-items:center;justify-content:center;gap:5px;}
+
+/* ═══════ ACCOUNT OPTIMIZER RESULTS ═══════ */
+.account-results{display:none;}
+.account-results.on{display:block;}
+.ar-hero{background:linear-gradient(135deg,var(--bg-surface),var(--bg-raised));border:1px solid var(--border-glow);border-radius:18px;padding:24px;margin-bottom:18px;position:relative;overflow:hidden;}
+.ar-hero::before{content:'';position:absolute;top:-40px;right:-40px;width:160px;height:160px;background:radial-gradient(ellipse,rgba(124,92,252,.15) 0%,transparent 70%);}
+.ar-platform-row{display:flex;align-items:center;gap:14px;margin-bottom:16px;}
+.ar-pf-badge{width:46px;height:46px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:24px;}
+.ar-pf-title{font-family:'Syne',sans-serif;font-size:18px;font-weight:800;color:var(--text-primary);}
+.ar-pf-handle{font-size:13px;color:var(--text-secondary);}
+.ar-score-row{display:flex;align-items:center;gap:20px;flex-wrap:wrap;}
+.ar-score-big{font-family:'Syne',sans-serif;font-size:48px;font-weight:800;line-height:1;background:linear-gradient(135deg,var(--accent-purple),var(--accent-teal));-webkit-background-clip:text;-webkit-text-fill-color:transparent;}
+.ar-score-label{font-size:13px;color:var(--text-secondary);}
+.ar-score-grade{font-family:'Syne',sans-serif;font-size:16px;font-weight:700;color:var(--text-primary);}
+.ar-score-bar{flex:1;min-width:120px;}
+.ar-bar-track{height:8px;background:var(--bg-raised);border-radius:4px;overflow:hidden;margin-top:8px;}
+.ar-bar-fill{height:100%;border-radius:4px;background:linear-gradient(90deg,var(--accent-purple),var(--accent-teal));transition:width 1.5s cubic-bezier(.4,0,.2,1);}
+.section-tabs{display:flex;gap:8px;margin-bottom:18px;flex-wrap:wrap;}
+.stab{padding:7px 16px;background:var(--bg-surface);border:1px solid var(--border);border-radius:20px;font-size:13px;font-weight:500;color:var(--text-secondary);cursor:pointer;transition:var(--transition);}
+.stab.active{background:var(--glow-purple);border-color:var(--border-glow);color:var(--text-primary);}
+.stab:hover:not(.active){background:var(--bg-hover);color:var(--text-primary);}
+.result-section{display:none;}
+.result-section.on{display:block;animation:fadeUp .25s ease;}
+.comparison-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:14px;}
+@media(max-width:600px){.comparison-grid{grid-template-columns:1fr;}}
+.comp-box{background:var(--bg-raised);border:1px solid var(--border);border-radius:12px;padding:16px;}
+.comp-box.before{border-color:rgba(226,75,74,.2);}
+.comp-box.after{border-color:rgba(74,222,128,.2);}
+.comp-label{font-size:10px;font-weight:700;letter-spacing:1px;text-transform:uppercase;margin-bottom:9px;display:flex;align-items:center;gap:6px;}
+.comp-label.b{color:#f87171;}
+.comp-label.a{color:var(--accent-green);}
+.comp-text{font-size:13.5px;color:var(--text-primary);line-height:1.7;white-space:pre-wrap;}
+.issue-list,.imp-list{list-style:none;}
+.issue-list li,.imp-list li{padding:9px 0;border-bottom:1px solid rgba(255,255,255,.04);font-size:13.5px;color:var(--text-secondary);display:flex;align-items:flex-start;gap:9px;line-height:1.5;}
+.issue-list li:last-child,.imp-list li:last-child{border-bottom:none;}
+.issue-dot{width:6px;height:6px;border-radius:50%;flex-shrink:0;margin-top:6px;}
+.action-cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px;}
+.ac{background:var(--bg-raised);border:1px solid var(--border);border-radius:12px;padding:16px 16px 14px;transition:var(--transition);}
+.ac:hover{border-color:var(--border-mid);}
+.ac-icon{font-size:22px;margin-bottom:8px;}
+.ac-title{font-family:'Syne',sans-serif;font-size:13px;font-weight:700;color:var(--text-primary);margin-bottom:5px;}
+.ac-text{font-size:12px;color:var(--text-secondary);line-height:1.5;}
+.btn-apply{padding:11px 22px;background:linear-gradient(135deg,var(--accent-teal),#15b8a6);border:none;border-radius:9px;color:#fff;font-family:'DM Sans',sans-serif;font-size:13.5px;font-weight:600;cursor:pointer;transition:var(--transition);display:inline-flex;align-items:center;gap:7px;}
+.btn-apply:hover{transform:translateY(-1px);box-shadow:0 8px 22px rgba(45,212,191,.35);}
+.btn-reconnect{padding:9px 18px;background:transparent;border:1px solid var(--border-glow);border-radius:9px;color:var(--accent-violet);font-family:'DM Sans',sans-serif;font-size:13px;cursor:pointer;transition:var(--transition);}
+.btn-reconnect:hover{background:var(--glow-purple);}
+.progress-steps{display:flex;align-items:center;gap:0;margin-bottom:22px;padding:16px 20px;background:var(--bg-surface);border:1px solid var(--border);border-radius:12px;}
+.ps{display:flex;flex-direction:column;align-items:center;flex:1;position:relative;}
+.ps::after{content:'';position:absolute;top:14px;left:50%;width:100%;height:2px;background:var(--border);z-index:0;}
+.ps:last-child::after{display:none;}
+.ps-dot{width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;position:relative;z-index:1;transition:var(--transition);}
+.ps-dot.done{background:var(--accent-green);color:#fff;box-shadow:0 0 10px rgba(74,222,128,.4);}
+.ps-dot.active{background:var(--accent-purple);color:#fff;box-shadow:0 0 10px rgba(124,92,252,.4);}
+.ps-dot.pending{background:var(--bg-raised);color:var(--text-muted);border:1px solid var(--border);}
+.ps-label{font-size:10px;color:var(--text-secondary);margin-top:6px;text-align:center;}
+
+/* ═══════ OTHER TOOLS ═══════ */
+.tools-quick{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:13px;margin-bottom:26px;}
+.tq{background:var(--bg-surface);border:1px solid var(--border);border-radius:16px;padding:18px;cursor:pointer;transition:var(--transition);}
+.tq:hover{border-color:var(--border-glow);background:var(--glow-purple);transform:translateY(-2px);box-shadow:0 8px 28px rgba(124,92,252,.1);}
+.tq-icon{width:38px;height:38px;border-radius:11px;display:flex;align-items:center;justify-content:center;font-size:18px;margin-bottom:10px;}
+.tq h3{font-family:'Syne',sans-serif;font-size:13.5px;font-weight:700;color:var(--text-primary);margin-bottom:4px;}
+.tq p{font-size:12px;color:var(--text-secondary);line-height:1.5;}
+.tq-arrow{margin-left:auto;margin-top:8px;font-size:15px;color:var(--text-muted);transition:var(--transition);display:block;text-align:right;}
+.tq:hover .tq-arrow{color:var(--accent-purple);transform:translate(2px,-2px);}
+
+/* ═══════ HASHTAG ═══════ */
+.htags{display:flex;flex-wrap:wrap;gap:7px;margin-top:6px;}
+.hc{padding:5px 12px;border-radius:20px;font-size:12.5px;font-weight:500;cursor:pointer;transition:var(--transition);}
+.hc.h{background:rgba(124,92,252,.15);border:1px solid rgba(124,92,252,.25);color:var(--accent-violet);}
+.hc.m{background:rgba(45,212,191,.1);border:1px solid rgba(45,212,191,.18);color:var(--accent-teal);}
+.hc.l{background:rgba(74,222,128,.09);border:1px solid rgba(74,222,128,.18);color:var(--accent-green);}
+.hc:hover{transform:scale(1.05);}
+
+/* ═══════ SCORE RING ═══════ */
+.ring-wrap{position:relative;width:100px;height:100px;flex-shrink:0;}
+.ring-wrap svg{transform:rotate(-90deg);}
+.ring-wrap circle{fill:none;stroke-width:8;stroke-linecap:round;}
+.ring-bg{stroke:var(--bg-raised);}
+.ring-fg{stroke:var(--accent-purple);stroke-dasharray:283;stroke-dashoffset:283;transition:stroke-dashoffset 1.5s cubic-bezier(.4,0,.2,1);}
+.ring-text{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;}
+.ring-num{font-family:'Syne',sans-serif;font-size:22px;font-weight:800;color:var(--text-primary);line-height:1;}
+.ring-sub{font-size:9px;color:var(--text-secondary);}
+
+/* ═══════ UPGRADE ═══════ */
+.upgrade-wrap{text-align:center;padding:30px 20px 10px;}
+.upgrade-wrap h2{font-family:'Syne',sans-serif;font-size:34px;font-weight:800;background:linear-gradient(135deg,var(--text-primary),var(--accent-violet),var(--accent-teal));-webkit-background-clip:text;-webkit-text-fill-color:transparent;margin-bottom:10px;}
+.upgrade-wrap p{font-size:15px;color:var(--text-secondary);max-width:460px;margin:0 auto 26px;}
+.price-card{max-width:360px;margin:0 auto;background:var(--bg-surface);border:1px solid var(--border-glow);border-radius:22px;padding:28px;position:relative;overflow:hidden;}
+.price-card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--accent-purple),var(--accent-teal));}
+.plan-badge{display:inline-block;font-size:11px;font-weight:700;padding:4px 12px;background:linear-gradient(135deg,rgba(124,92,252,.2),rgba(45,212,191,.2));border:1px solid rgba(124,92,252,.3);border-radius:20px;color:var(--accent-violet);margin-bottom:14px;text-transform:uppercase;letter-spacing:.5px;}
+.price-amt{font-family:'Syne',sans-serif;font-size:46px;font-weight:800;color:var(--text-primary);line-height:1;}
+.price-amt sup{font-size:20px;vertical-align:top;margin-top:8px;}
+.price-amt span{font-size:15px;color:var(--text-secondary);}
+.pf-list{list-style:none;margin:18px 0 22px;}
+.pf-list li{display:flex;align-items:center;gap:9px;padding:8px 0;border-bottom:1px solid var(--border);font-size:13.5px;color:var(--text-secondary);}
+.pf-list li:last-child{border-bottom:none;}
+.ck{width:18px;height:18px;border-radius:50%;background:var(--glow-teal);border:1px solid rgba(45,212,191,.3);display:flex;align-items:center;justify-content:center;font-size:10px;color:var(--accent-teal);flex-shrink:0;}
+.btn-upg{width:100%;padding:13px;background:linear-gradient(135deg,var(--accent-purple),var(--accent-teal));border:none;border-radius:11px;color:#fff;font-family:'DM Sans',sans-serif;font-size:15px;font-weight:700;cursor:pointer;transition:var(--transition);}
+.btn-upg:hover{transform:translateY(-2px);box-shadow:0 12px 30px rgba(124,92,252,.3);}
+
+/* ═══════ GROWTH/MARKETING ═══════ */
+.tips-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:13px;}
+.tip{background:var(--bg-surface);border:1px solid var(--border);border-radius:16px;padding:18px 20px;transition:var(--transition);}
+.tip:hover{border-color:var(--border-mid);}
+.tip-hd{display:flex;align-items:center;gap:9px;margin-bottom:10px;}
+.tip-ico{width:35px;height:35px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:16px;}
+.tip-hd h3{font-family:'Syne',sans-serif;font-size:13.5px;font-weight:700;color:var(--text-primary);}
+.tlist{list-style:none;}
+.tlist li{font-size:12.5px;color:var(--text-secondary);padding:5px 0 5px 13px;border-bottom:1px solid rgba(255,255,255,.035);position:relative;line-height:1.5;}
+.tlist li:last-child{border-bottom:none;}
+.tlist li::before{content:'→';position:absolute;left:0;color:var(--accent-purple);font-size:10px;top:7px;}
+.script-box{background:var(--bg-raised);border:1px solid var(--border);border-radius:12px;padding:18px;margin-bottom:13px;position:relative;}
+.sl{font-size:10px;font-weight:700;color:var(--accent-coral);text-transform:uppercase;letter-spacing:1px;margin-bottom:9px;}
+.script-box pre{font-family:'JetBrains Mono',monospace;font-size:12.5px;color:var(--text-primary);white-space:pre-wrap;line-height:1.7;}
+
+/* ═══════ API KEY BANNER ═══════ */
+.api-banner{padding:13px 16px;background:rgba(249,115,22,.07);border:1px solid rgba(249,115,22,.18);border-radius:9px;font-size:12.5px;color:var(--accent-coral);margin-bottom:18px;}
+.api-row{display:flex;gap:9px;margin-top:9px;}
+.api-row .if{flex:1;font-family:'JetBrains Mono',monospace;font-size:12px;padding:8px 12px;}
+.btn-save{padding:8px 14px;background:var(--accent-purple);border:none;border-radius:8px;color:#fff;font-size:12.5px;font-weight:600;cursor:pointer;white-space:nowrap;transition:var(--transition);}
+.btn-save:hover{background:#6047d4;}
+
+/* ═══════ TOAST ═══════ */
+.toast{position:fixed;bottom:22px;right:22px;padding:12px 16px;border-radius:12px;font-size:13px;font-weight:500;z-index:9999;display:none;align-items:center;gap:9px;max-width:340px;animation:slideR .28s ease;}
+.toast.e{background:rgba(226,75,74,.12);border:1px solid rgba(226,75,74,.28);color:#f87171;display:flex;}
+.toast.s{background:rgba(74,222,128,.1);border:1px solid rgba(74,222,128,.22);color:var(--accent-green);display:flex;}
+@keyframes slideR{from{opacity:0;transform:translateX(18px)}to{opacity:1;transform:translateX(0)}}
+
+/* ═══════ MOBILE ═══════ */
+.menu-btn{display:none;position:fixed;top:13px;left:13px;z-index:200;background:var(--bg-surface);border:1px solid var(--border);border-radius:8px;padding:8px 10px;cursor:pointer;color:var(--text-primary);font-size:15px;}
+.sb-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:99;}
+.sb-overlay.on{display:block;}
+@media(max-width:768px){
+  .sidebar{transform:translateX(-100%);}
+  .sidebar.open{transform:translateX(0);}
+  .main{margin-left:0;}
+  .page{padding:18px 15px;padding-top:62px;}
+  .menu-btn{display:block;}
+  .platform-grid{grid-template-columns:repeat(auto-fill,minmax(130px,1fr));}
+}
+/* scrollbar */
+::-webkit-scrollbar{width:4px;height:4px;}
+::-webkit-scrollbar-track{background:transparent;}
+::-webkit-scrollbar-thumb{background:var(--bg-hover);border-radius:2px;}
+</style>
+</head>
+<body>
+
+<!-- ══════ AUTH ══════ -->
+<div id="auth-screen">
+  <div class="auth-nebula"></div>
+  <div class="auth-grid"></div>
+  <div class="auth-card">
+    <div class="auth-brand">
+      <div class="orb">🚀</div>
+      <h1>AI Growth OS</h1>
+      <p>Connect any social account · AI makes it professional</p>
+    </div>
+    <div class="auth-tabs">
+      <button class="auth-tab active" onclick="authTab('login')">Sign In</button>
+      <button class="auth-tab" onclick="authTab('signup')">Sign Up</button>
+    </div>
+    <div id="login-form">
+      <div class="fg"><label>Email</label><input type="email" id="le" class="fi" placeholder="you@example.com" value="demo@growthOS.ai"></div>
+      <div class="fg"><label>Password</label><input type="password" id="lp" class="fi" placeholder="Password" value="demo1234"></div>
+      <button class="btn-auth" onclick="doLogin()">Sign In →</button>
+    </div>
+    <div id="signup-form" style="display:none">
+      <div class="fg"><label>Full Name</label><input type="text" id="sn" class="fi" placeholder="Your name"></div>
+      <div class="fg"><label>Email</label><input type="email" id="se" class="fi" placeholder="you@example.com"></div>
+      <div class="fg"><label>Password</label><input type="password" id="sp" class="fi" placeholder="Min 8 characters"></div>
+      <button class="btn-auth" onclick="doSignup()">Create Account →</button>
+    </div>
+    <div class="auth-hint">⚡ Demo: <strong>demo@growthOS.ai</strong> / <strong>demo1234</strong></div>
+  </div>
+</div>
+
+<!-- ══════ APP ══════ -->
+<div id="app">
+  <button class="menu-btn" onclick="toggleSB()">☰</button>
+  <div class="sb-overlay" id="sb-overlay" onclick="toggleSB()"></div>
+
+  <div class="layout">
+    <!-- SIDEBAR -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sb-logo">
+        <div class="sb-orb">🚀</div>
+        <div><div class="sb-brand">AI Growth OS</div><div class="sb-tag">Grow smarter with AI</div></div>
+      </div>
+      <nav class="sb-nav">
+        <div class="nav-label">Overview</div>
+        <div class="ni active" onclick="goPage('dashboard',this)"><span class="ni-icon">⚡</span>Dashboard</div>
+        <div class="nav-label">🌐 Connect Accounts</div>
+        <div class="ni" onclick="goPage('connect',this)" style="background:linear-gradient(135deg,rgba(124,92,252,.08),rgba(45,212,191,.06));border-color:rgba(124,92,252,.18);"><span class="ni-icon">🔗</span>Social Accounts<span class="badge">NEW</span></div>
+        <div class="nav-label">AI Tools</div>
+        <div class="ni" onclick="goPage('bio',this)"><span class="ni-icon">✍️</span>Bio Generator</div>
+        <div class="ni" onclick="goPage('post',this)"><span class="ni-icon">📱</span>Post Generator</div>
+        <div class="ni" onclick="goPage('linkedin',this)"><span class="ni-icon">💼</span>LinkedIn Optimizer</div>
+        <div class="ni" onclick="goPage('hashtags',this)"><span class="ni-icon">#</span>Hashtag Generator</div>
+        <div class="ni" onclick="goPage('reel',this)"><span class="ni-icon">🎬</span>Reel Generator</div>
+        <div class="ni" onclick="goPage('score',this)"><span class="ni-icon">📊</span>Profile Score</div>
+        <div class="nav-label">Growth</div>
+        <div class="ni" onclick="goPage('growth',this)"><span class="ni-icon">🌱</span>Growth Tips</div>
+        <div class="ni" onclick="goPage('marketing',this)"><span class="ni-icon">📢</span>Marketing Scripts</div>
+        <div class="nav-label">Account</div>
+        <div class="ni" onclick="goPage('upgrade',this)" style="background:linear-gradient(135deg,rgba(249,115,22,.08),rgba(236,72,153,.06));border-color:rgba(249,115,22,.18);"><span class="ni-icon">👑</span>Upgrade Plan<span class="badge">PRO</span></div>
+      </nav>
+      <div class="sb-user">
+        <div class="u-avatar" id="u-av">U</div>
+        <div><div class="u-name" id="u-nm">User</div><div class="u-plan" id="u-pl">Free Plan</div></div>
+        <button class="btn-logout" onclick="doLogout()" title="Logout">⎋</button>
+      </div>
+    </aside>
+
+    <!-- MAIN -->
+    <main class="main">
+
+      <!-- ── DASHBOARD ── -->
+      <div class="page active" id="page-dashboard">
+        <div class="ph">
+          <h2>Welcome back! 👋</h2>
+          <p class="sub">Connect your accounts and let AI make them professional automatically.</p>
+        </div>
+        <div class="api-banner" id="api-banner">
+          🔑 Add your Claude API key to power all AI features
+          <div class="api-row">
+            <input type="password" class="if" id="api-key-input" placeholder="sk-ant-api03-...">
+            <button class="btn-save" onclick="saveKey()">Save Key</button>
+          </div>
+        </div>
+        <div class="stats-grid">
+          <div class="sc pu"><span class="sc-icon">🔗</span><div class="sc-num" id="st-conn">0</div><div class="sc-lbl">Accounts Connected</div></div>
+          <div class="sc te"><span class="sc-icon">✨</span><div class="sc-num" id="st-opt">0</div><div class="sc-lbl">Profiles Optimized</div></div>
+          <div class="sc co"><span class="sc-icon">📱</span><div class="sc-num" id="st-posts">0</div><div class="sc-lbl">Posts Generated</div></div>
+          <div class="sc pk"><span class="sc-icon">👑</span><div class="sc-num" id="st-plan">Free</div><div class="sc-lbl">Current Plan</div></div>
+        </div>
+        <div class="ph" style="margin-bottom:14px;"><h2 style="font-size:18px;">⚡ Quick Actions</h2></div>
+        <div class="tools-quick">
+          <div class="tq" onclick="goPage('connect',document.querySelector('[onclick*=connect]'))">
+            <div class="tq-icon" style="background:linear-gradient(135deg,rgba(124,92,252,.2),rgba(45,212,191,.15));">🔗</div>
+            <h3>Connect & Optimize</h3><p>Click any platform to auto-detect and make your profile professional.</p>
+            <span class="tq-arrow">↗</span>
+          </div>
+          <div class="tq" onclick="goPage('bio',document.querySelector('[onclick*=bio]'))">
+            <div class="tq-icon" style="background:rgba(124,92,252,.15);">✍️</div>
+            <h3>Bio Generator</h3><p>High-converting bios with CTA in seconds.</p>
+            <span class="tq-arrow">↗</span>
+          </div>
+          <div class="tq" onclick="goPage('reel',document.querySelector('[onclick*=reel]'))">
+            <div class="tq-icon" style="background:rgba(236,72,153,.12);">🎬</div>
+            <h3>Reel Script</h3><p>Full viral reel scripts with scene breakdown.</p>
+            <span class="tq-arrow">↗</span>
+          </div>
+          <div class="tq" onclick="goPage('score',document.querySelector('[onclick*=score]'))">
+            <div class="tq-icon" style="background:rgba(167,139,250,.12);">📊</div>
+            <h3>Profile Score</h3><p>Score your bio and get AI improvement suggestions.</p>
+            <span class="tq-arrow">↗</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- ── CONNECT ACCOUNTS ── -->
+      <div class="page" id="page-connect">
+        <div class="ph">
+          <h2>🔗 Connect Social Accounts</h2>
+          <p class="sub">Click any platform — AI will automatically detect your profile type and make it professional.</p>
+          <div class="badges">
+            <span class="bdg bdg-p">Auto-Detect</span>
+            <span class="bdg bdg-t">AI Optimizer</span>
+            <span class="bdg bdg-g">8 Platforms</span>
+          </div>
+        </div>
+
+        <!-- Platform grid -->
+        <div class="platform-grid" id="platform-grid">
+          <div class="platform-card ig" onclick="openPermission('instagram')">
+            <div class="pf-status" id="dot-instagram"></div>
+            <div class="pf-icon" style="background:linear-gradient(135deg,#f09433,#e6683c,#dc2743,#cc2366,#bc1888);">📸</div>
+            <div class="pf-name">Instagram</div>
+            <div class="pf-sub">Bio · Posts · Reels</div>
+            <div class="pf-connect-btn" id="cbtn-instagram">Connect</div>
+          </div>
+          <div class="platform-card li" onclick="openPermission('linkedin')">
+            <div class="pf-status" id="dot-linkedin"></div>
+            <div class="pf-icon" style="background:#0077b5;">💼</div>
+            <div class="pf-name">LinkedIn</div>
+            <div class="pf-sub">Headline · About · Posts</div>
+            <div class="pf-connect-btn" id="cbtn-linkedin">Connect</div>
+          </div>
+          <div class="platform-card tw" onclick="openPermission('twitter')">
+            <div class="pf-status" id="dot-twitter"></div>
+            <div class="pf-icon" style="background:#1da1f2;">🐦</div>
+            <div class="pf-name">X / Twitter</div>
+            <div class="pf-sub">Bio · Threads · Brand</div>
+            <div class="pf-connect-btn" id="cbtn-twitter">Connect</div>
+          </div>
+          <div class="platform-card yt" onclick="openPermission('youtube')">
+            <div class="pf-status" id="dot-youtube"></div>
+            <div class="pf-icon" style="background:#ff0000;">▶️</div>
+            <div class="pf-name">YouTube</div>
+            <div class="pf-sub">Channel · Description · SEO</div>
+            <div class="pf-connect-btn" id="cbtn-youtube">Connect</div>
+          </div>
+          <div class="platform-card tt" onclick="openPermission('tiktok')">
+            <div class="pf-status" id="dot-tiktok"></div>
+            <div class="pf-icon" style="background:linear-gradient(135deg,#010101,#ff0050);">🎵</div>
+            <div class="pf-name">TikTok</div>
+            <div class="pf-sub">Bio · Videos · Sounds</div>
+            <div class="pf-connect-btn" id="cbtn-tiktok">Connect</div>
+          </div>
+          <div class="platform-card fb" onclick="openPermission('facebook')">
+            <div class="pf-status" id="dot-facebook"></div>
+            <div class="pf-icon" style="background:#1877f2;">📘</div>
+            <div class="pf-name">Facebook</div>
+            <div class="pf-sub">Page · Bio · Content</div>
+            <div class="pf-connect-btn" id="cbtn-facebook">Connect</div>
+          </div>
+          <div class="platform-card pi" onclick="openPermission('pinterest')">
+            <div class="pf-status" id="dot-pinterest"></div>
+            <div class="pf-icon" style="background:#e60023;">📌</div>
+            <div class="pf-name">Pinterest</div>
+            <div class="pf-sub">Boards · Pins · Bio</div>
+            <div class="pf-connect-btn" id="cbtn-pinterest">Connect</div>
+          </div>
+          <div class="platform-card snap" onclick="openPermission('snapchat')">
+            <div class="pf-status" id="dot-snapchat"></div>
+            <div class="pf-icon" style="background:#fffc00;">👻</div>
+            <div class="pf-name">Snapchat</div>
+            <div class="pf-sub">Public Profile · Stories</div>
+            <div class="pf-connect-btn" id="cbtn-snapchat">Connect</div>
+          </div>
+        </div>
+
+        <!-- Account Results -->
+        <div class="account-results" id="account-results">
+          <div class="ar-hero">
+            <div class="ar-platform-row">
+              <div class="ar-pf-badge" id="ar-icon"></div>
+              <div>
+                <div class="ar-pf-title" id="ar-title"></div>
+                <div class="ar-pf-handle" id="ar-handle"></div>
+              </div>
+              <div style="margin-left:auto;display:flex;gap:9px;">
+                <button class="btn-reconnect" onclick="reOptimize()">🔄 Re-Analyze</button>
+              </div>
+            </div>
+            <div class="ar-score-row">
+              <div>
+                <div class="ar-score-big" id="ar-score-num">—</div>
+                <div class="ar-score-label">Profile Score</div>
+              </div>
+              <div class="ar-score-bar">
+                <div class="ar-score-grade" id="ar-grade"></div>
+                <div class="ar-bar-track"><div class="ar-bar-fill" id="ar-bar" style="width:0%"></div></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="progress-steps" id="progress-steps">
+            <div class="ps"><div class="ps-dot done" id="ps1">✓</div><div class="ps-label">Connected</div></div>
+            <div class="ps"><div class="ps-dot done" id="ps2">✓</div><div class="ps-label">Detected</div></div>
+            <div class="ps"><div class="ps-dot active" id="ps3">3</div><div class="ps-label">Optimizing</div></div>
+            <div class="ps"><div class="ps-dot pending" id="ps4">4</div><div class="ps-label">Ready</div></div>
+          </div>
+
+          <div class="section-tabs">
+            <div class="stab active" onclick="switchTab('overview',this)">📋 Overview</div>
+            <div class="stab" onclick="switchTab('optimized',this)">✨ Optimized Profile</div>
+            <div class="stab" onclick="switchTab('issues',this)">⚠️ Issues Found</div>
+            <div class="stab" onclick="switchTab('actions',this)">🚀 Action Plan</div>
+          </div>
+
+          <!-- Overview -->
+          <div class="result-section on" id="rs-overview">
+            <div class="card" style="margin-bottom:14px;">
+              <div class="card-title"><div class="ct-icon" style="background:rgba(124,92,252,.15);">📊</div> What AI Found</div>
+              <div class="otext" id="ar-overview"></div>
+            </div>
+            <div class="comparison-grid">
+              <div class="comp-box before">
+                <div class="comp-label b">⚠️ Before (Current)</div>
+                <div class="comp-text" id="ar-before"></div>
+              </div>
+              <div class="comp-box after">
+                <div class="comp-label a">✅ After (AI Optimized)</div>
+                <div class="comp-text" id="ar-after"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Optimized -->
+          <div class="result-section" id="rs-optimized">
+            <div id="ar-optimized-content"></div>
+            <div style="margin-top:14px;display:flex;gap:10px;flex-wrap:wrap;">
+              <button class="btn-apply" onclick="copyAllOptimized()">📋 Copy All Optimized Content</button>
+            </div>
+          </div>
+
+          <!-- Issues -->
+          <div class="result-section" id="rs-issues">
+            <div class="card">
+              <div class="card-title"><div class="ct-icon" style="background:rgba(226,75,74,.12);">🔍</div> Profile Issues Detected</div>
+              <ul class="issue-list" id="ar-issues-list"></ul>
+            </div>
+          </div>
+
+          <!-- Actions -->
+          <div class="result-section" id="rs-actions">
+            <div class="action-cards" id="ar-action-cards"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ── BIO GENERATOR ── -->
+      <div class="page" id="page-bio">
+        <div class="ph"><h2>✍️ AI Bio Generator</h2><p class="sub">High-converting Instagram bios with CTA</p><div class="badges"><span class="bdg bdg-p">Instagram</span><span class="bdg bdg-t">AI</span></div></div>
+        <div class="card">
+          <div class="card-title"><div class="ct-icon" style="background:rgba(124,92,252,.15);">🎯</div>Your Info</div>
+          <div class="row2">
+            <div class="ig"><label class="il">Your Niche</label><input type="text" id="bio-niche" class="if" placeholder="e.g. fitness coach, marketer"></div>
+            <div class="ig"><label class="il">Your Goal</label><input type="text" id="bio-goal" class="if" placeholder="e.g. get clients, grow audience"></div>
+          </div>
+          <div class="ig"><label class="il">Target Audience (optional)</label><input type="text" id="bio-aud" class="if" placeholder="e.g. entrepreneurs, women 25-35"></div>
+          <button class="btn-gen" onclick="genBio()">✨ Generate Bio</button>
+        </div>
+        <div class="loader" id="bio-load"><div class="dots"><span></span><span></span><span></span></div><span>Crafting your perfect bio…</span></div>
+        <div class="output" id="bio-out">
+          <div class="ob"><div class="olabel">Generated Instagram Bio</div><div class="otext" id="bio-res"></div><button class="cp" onclick="cpText('bio-res',this)">📋 Copy</button></div>
+          <div class="ob"><div class="olabel">Why It Works</div><div class="otext" id="bio-why"></div></div>
+        </div>
+      </div>
+
+      <!-- ── POST GENERATOR ── -->
+      <div class="page" id="page-post">
+        <div class="ph"><h2>📱 Viral Post Generator</h2><p class="sub">Hook · Caption · Hashtags · CTA — complete package</p><div class="badges"><span class="bdg bdg-p">Instagram</span><span class="bdg bdg-t">AI</span></div></div>
+        <div class="card">
+          <div class="card-title"><div class="ct-icon" style="background:rgba(45,212,191,.12);">💡</div>Post Details</div>
+          <div class="row2">
+            <div class="ig"><label class="il">Topic</label><input type="text" id="pt-topic" class="if" placeholder="e.g. morning routine, productivity"></div>
+            <div class="ig"><label class="il">Niche</label><input type="text" id="pt-niche" class="if" placeholder="e.g. wellness, business"></div>
+          </div>
+          <div class="ig"><label class="il">Tone</label>
+            <select id="pt-tone" class="if">
+              <option value="motivational">Motivational</option>
+              <option value="educational">Educational / Value</option>
+              <option value="storytelling">Storytelling</option>
+              <option value="controversial">Thought-provoking</option>
+              <option value="humorous">Humorous / Relatable</option>
+            </select>
+          </div>
+          <button class="btn-gen" onclick="genPost()">✨ Generate Viral Post</button>
+        </div>
+        <div class="loader" id="post-load"><div class="dots"><span></span><span></span><span></span></div><span>Writing your viral post…</span></div>
+        <div class="output" id="post-out">
+          <div class="ob"><div class="olabel">🪝 Hook</div><div class="otext" id="pt-hook"></div><button class="cp" onclick="cpText('pt-hook',this)">📋 Copy</button></div>
+          <div class="ob"><div class="olabel">📝 Full Caption</div><div class="otext" id="pt-cap"></div><button class="cp" onclick="cpText('pt-cap',this)">📋 Copy</button></div>
+          <div class="ob"><div class="olabel"># Hashtags</div><div class="otext" id="pt-hash"></div><button class="cp" onclick="cpText('pt-hash',this)">📋 Copy</button></div>
+          <div class="ob"><div class="olabel">🔔 CTA</div><div class="otext" id="pt-cta"></div><button class="cp" onclick="cpText('pt-cta',this)">📋 Copy</button></div>
+        </div>
+      </div>
+
+      <!-- ── LINKEDIN ── -->
+      <div class="page" id="page-linkedin">
+        <div class="ph"><h2>💼 LinkedIn Profile Optimizer</h2><p class="sub">Magnetic LinkedIn presence that attracts opportunities</p><div class="badges"><span class="bdg bdg-c">LinkedIn</span><span class="bdg bdg-t">AI</span></div></div>
+        <div class="card">
+          <div class="card-title"><div class="ct-icon" style="background:rgba(249,115,22,.1);">🎯</div>Your Profile Info</div>
+          <div class="row2">
+            <div class="ig"><label class="il">Role / Title</label><input type="text" id="li-role" class="if" placeholder="e.g. UI/UX Designer"></div>
+            <div class="ig"><label class="il">Industry</label><input type="text" id="li-ind" class="if" placeholder="e.g. SaaS, Healthcare"></div>
+          </div>
+          <div class="ig"><label class="il">Primary Goal</label><input type="text" id="li-goal" class="if" placeholder="e.g. attract clients, find a job, build authority"></div>
+          <div class="ig"><label class="il">Key Skills / Achievements</label><textarea id="li-skills" class="ta" placeholder="e.g. 5 years experience, helped 50+ clients" style="min-height:70px;"></textarea></div>
+          <button class="btn-gen" onclick="genLinkedIn()">✨ Optimize LinkedIn</button>
+        </div>
+        <div class="loader" id="li-load"><div class="dots"><span></span><span></span><span></span></div><span>Crafting your LinkedIn…</span></div>
+        <div class="output" id="li-out">
+          <div class="ob"><div class="olabel">🏷️ Headline</div><div class="otext" id="li-head"></div><button class="cp" onclick="cpText('li-head',this)">📋 Copy</button></div>
+          <div class="ob"><div class="olabel">📖 About Section</div><div class="otext" id="li-about"></div><button class="cp" onclick="cpText('li-about',this)">📋 Copy</button></div>
+          <div class="ob"><div class="olabel">🤝 Connection Message</div><div class="otext" id="li-conn"></div><button class="cp" onclick="cpText('li-conn',this)">📋 Copy</button></div>
+        </div>
+      </div>
+
+      <!-- ── HASHTAGS ── -->
+      <div class="page" id="page-hashtags">
+        <div class="ph"><h2># Hashtag Generator</h2><p class="sub">20 trending hashtags — strategic competition mix</p><div class="badges"><span class="bdg bdg-p">Instagram</span><span class="bdg bdg-t">AI</span></div></div>
+        <div class="card">
+          <div class="card-title"><div class="ct-icon" style="background:rgba(74,222,128,.1);">#️⃣</div>Topic</div>
+          <div class="row2">
+            <div class="ig"><label class="il">Topic / Post Theme</label><input type="text" id="ht-topic" class="if" placeholder="e.g. productivity for entrepreneurs"></div>
+            <div class="ig"><label class="il">Niche</label><input type="text" id="ht-niche" class="if" placeholder="e.g. business, wellness"></div>
+          </div>
+          <button class="btn-gen" onclick="genHashtags()">✨ Generate 20 Hashtags</button>
+        </div>
+        <div class="loader" id="ht-load"><div class="dots"><span></span><span></span><span></span></div><span>Finding trending hashtags…</span></div>
+        <div class="output" id="ht-out">
+          <div class="ob">
+            <div style="display:flex;gap:14px;flex-wrap:wrap;margin-bottom:11px;">
+              <div style="display:flex;align-items:center;gap:6px;font-size:11.5px;color:var(--text-secondary);"><div style="width:8px;height:8px;border-radius:50%;background:var(--accent-violet);"></div>High (1M+)</div>
+              <div style="display:flex;align-items:center;gap:6px;font-size:11.5px;color:var(--text-secondary);"><div style="width:8px;height:8px;border-radius:50%;background:var(--accent-teal);"></div>Medium (100k-1M)</div>
+              <div style="display:flex;align-items:center;gap:6px;font-size:11.5px;color:var(--text-secondary);"><div style="width:8px;height:8px;border-radius:50%;background:var(--accent-green);"></div>Niche (&lt;100k)</div>
+            </div>
+            <div class="htags" id="ht-chips"></div>
+            <div style="margin-top:13px;"><button class="cp" style="position:static;" onclick="cpAllHashtags()">📋 Copy All</button></div>
+          </div>
+          <div class="ob"><div class="olabel">💡 Strategy</div><div class="otext" id="ht-strat"></div></div>
+        </div>
+      </div>
+
+      <!-- ── REEL ── -->
+      <div class="page" id="page-reel">
+        <div class="ph"><h2>🎬 AI Reel Script Generator</h2><p class="sub">Full viral reel — hook · script · scenes · overlays · CTA</p><div class="badges"><span class="bdg" style="background:rgba(236,72,153,.1);color:var(--accent-pink);border:1px solid rgba(236,72,153,.2);">Reels</span><span class="bdg bdg-t">AI</span></div></div>
+        <div class="card">
+          <div class="card-title"><div class="ct-icon" style="background:rgba(236,72,153,.1);">🎥</div>Reel Details</div>
+          <div class="row2">
+            <div class="ig"><label class="il">Reel Topic</label><input type="text" id="rl-topic" class="if" placeholder="e.g. morning routine for success"></div>
+            <div class="ig"><label class="il">Duration</label><select id="rl-dur" class="if"><option value="15">15 seconds</option><option value="30" selected>30 seconds</option><option value="60">60 seconds</option><option value="90">90 seconds</option></select></div>
+          </div>
+          <div class="ig"><label class="il">Goal</label><input type="text" id="rl-goal" class="if" placeholder="e.g. go viral, get followers, promote service"></div>
+          <button class="btn-gen" onclick="genReel()">✨ Generate Full Reel Script</button>
+        </div>
+        <div class="loader" id="rl-load"><div class="dots"><span></span><span></span><span></span></div><span>Writing your viral reel script…</span></div>
+        <div class="output" id="rl-out">
+          <div class="ob"><div class="olabel">⚡ Hook — First 3 Seconds</div><div class="otext" id="rl-hook"></div><button class="cp" onclick="cpText('rl-hook',this)">📋 Copy</button></div>
+          <div class="ob"><div class="olabel">📜 Full Script</div><div class="otext" id="rl-script"></div><button class="cp" onclick="cpText('rl-script',this)">📋 Copy</button></div>
+          <div class="ob"><div class="olabel">🎬 Scene Breakdown</div><div id="rl-scenes" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:9px;margin-top:5px;"></div></div>
+          <div class="ob"><div class="olabel">💬 Text Overlays</div><div class="otext" id="rl-overlays"></div><button class="cp" onclick="cpText('rl-overlays',this)">📋 Copy</button></div>
+          <div class="ob"><div class="olabel">🔔 CTA</div><div class="otext" id="rl-cta"></div><button class="cp" onclick="cpText('rl-cta',this)">📋 Copy</button></div>
+        </div>
+      </div>
+
+      <!-- ── SCORE ── -->
+      <div class="page" id="page-score">
+        <div class="ph"><h2>📊 Profile Score System</h2><p class="sub">Score your bio out of 100 with AI improvements</p></div>
+        <div class="card">
+          <div class="card-title"><div class="ct-icon" style="background:rgba(167,139,250,.12);">🔍</div>Analyze Your Bio</div>
+          <div class="ig"><label class="il">Your Instagram Bio</label><textarea id="sc-bio" class="ta" placeholder="Paste your current Instagram bio here…"></textarea></div>
+          <div class="ig"><label class="il">Niche</label><input type="text" id="sc-niche" class="if" placeholder="e.g. fitness, real estate, personal brand"></div>
+          <button class="btn-gen" onclick="genScore()">📊 Score My Bio</button>
+        </div>
+        <div class="loader" id="sc-load"><div class="dots"><span></span><span></span><span></span></div><span>Analyzing your profile…</span></div>
+        <div class="output" id="sc-out">
+          <div class="card" style="margin-bottom:14px;">
+            <div style="display:flex;align-items:center;gap:22px;flex-wrap:wrap;">
+              <div class="ring-wrap"><svg viewBox="0 0 100 100" width="100" height="100"><circle class="ring-bg" cx="50" cy="50" r="45"/><circle class="ring-fg" id="sc-ring" cx="50" cy="50" r="45"/></svg><div class="ring-text"><div class="ring-num" id="sc-num">0</div><div class="ring-sub">/100</div></div></div>
+              <div><div style="font-family:'Syne',sans-serif;font-size:20px;font-weight:800;" id="sc-grade"></div><div style="font-size:13px;color:var(--text-secondary);margin-top:4px;" id="sc-summary"></div></div>
+            </div>
+          </div>
+          <div class="ob"><div class="olabel">✅ What's Working</div><div class="otext" id="sc-strengths"></div></div>
+          <div class="ob"><div class="olabel">⚠️ Improvements</div><div class="otext" id="sc-improve"></div></div>
+          <div class="ob"><div class="olabel">🚀 AI Rewritten Bio</div><div class="otext" id="sc-rewrite"></div><button class="cp" onclick="cpText('sc-rewrite',this)">📋 Copy</button></div>
+        </div>
+      </div>
+
+      <!-- ── GROWTH TIPS ── -->
+      <div class="page" id="page-growth">
+        <div class="ph"><h2>🌱 Instagram Growth System</h2><p class="sub">Proven strategies to grow organically in 2024</p></div>
+        <div class="tips-grid">
+          <div class="tip"><div class="tip-hd"><div class="tip-ico" style="background:rgba(236,72,153,.1);">🎬</div><h3>Viral Reel Ideas</h3></div><ul class="tlist"><li>"X mistakes beginners make in [niche]"</li><li>"What nobody tells you about [topic]"</li><li>"Day in my life as a [profession]"</li><li>"How I [result] in [timeframe]"</li><li>"POV: [relatable scenario in your niche]"</li><li>"My exact [niche] system/formula"</li></ul></div>
+          <div class="tip"><div class="tip-hd"><div class="tip-ico" style="background:rgba(45,212,191,.1);">📅</div><h3>Posting Strategy</h3></div><ul class="tlist"><li>3-5 Reels/week for growth</li><li>Best times: 6–9am, 12–2pm, 7–9pm</li><li>5-7 Stories daily</li><li>Carousels 2x/week for saves</li><li>Reply to all comments in first hour</li><li>Engage 30 min before & after posting</li></ul></div>
+          <div class="tip"><div class="tip-hd"><div class="tip-ico" style="background:rgba(124,92,252,.15);">💬</div><h3>DM Templates</h3></div><ul class="tlist"><li>Comment "GUIDE" → auto-send resource</li><li>DM new followers within 24h</li><li>Ask a question in welcome DM</li><li>Thank biggest engagers personally</li><li>Follow up 3 days after free offer</li><li>Send value before pitching</li></ul></div>
+          <div class="tip"><div class="tip-hd"><div class="tip-ico" style="background:rgba(249,115,22,.1);">📈</div><h3>Growth Hacks</h3></div><ul class="tlist"><li>Collab posts with same-size accounts</li><li>Remix viral Reels in your niche</li><li>Add trending audio to Reels</li><li>Pin your best 3 posts</li><li>Use Instagram Broadcast Channel</li><li>Cross-post to TikTok & YT Shorts</li></ul></div>
+          <div class="tip"><div class="tip-hd"><div class="tip-ico" style="background:rgba(74,222,128,.1);">🧲</div><h3>Profile Checklist</h3></div><ul class="tlist"><li>Clear bright profile photo (face visible)</li><li>Keyword in name field</li><li>Bio: who you help + result + CTA</li><li>Link-in-bio with lead magnet</li><li>Highlight covers branded</li><li>Consistent feed aesthetic</li></ul></div>
+          <div class="tip"><div class="tip-hd"><div class="tip-ico" style="background:rgba(167,139,250,.12);">💰</div><h3>Monetization Path</h3></div><ul class="tlist"><li>1k → Start selling low ticket</li><li>5k → Launch digital products</li><li>10k → Brand collaborations</li><li>25k → Premium 1:1 coaching</li><li>50k+ → Course launches & masterminds</li><li>Focus on email list from day 1</li></ul></div>
+        </div>
+      </div>
+
+      <!-- ── MARKETING ── -->
+      <div class="page" id="page-marketing">
+        <div class="ph"><h2>📢 Marketing Scripts</h2><p class="sub">Ready-to-copy scripts for reels, DMs, and outreach</p></div>
+        <div class="script-box"><div class="sl">📱 Instagram Reel Script — Viral Hook</div><pre id="ms1">🎬 REEL: "Why Your Instagram Isn't Growing"
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+⚡ HOOK (0-3s): "Your Instagram is not growing because of THIS →"
+[Point at camera, intense eye contact]
+
+📖 MIDDLE (3-20s):
+"Most people post consistently but still get no results.
+Because content alone isn't the problem.
+You're missing a SYSTEM — the right bio, hooks,
+hashtags, and automated outreach.
+Without a system, you're shouting into the void."
+
+💡 SOLUTION (20-35s):
+"I built an AI tool that handles ALL of this for you.
+Bios, captions, hashtags, reel scripts, LinkedIn —
+optimized in seconds."
+
+🔔 CTA (35-45s): "Comment 'AI' and I'll send FREE access NOW."
+
+OVERLAYS: "The real reason you're stuck" / "You need a SYSTEM" / "Comment AI 👇"</pre>
+          <button class="cp" style="position:static;margin-top:11px;" onclick="cpEl('ms1',this)">📋 Copy</button></div>
+        <div class="script-box"><div class="sl">💬 DM — After Reel Comment</div><pre id="ms2">Hey [Name] 👋
+
+I saw your comment — appreciate you!
+
+I launched an AI tool that helps creators:
+✅ Write high-converting Instagram bios
+✅ Generate viral captions & hooks
+✅ Create full reel scripts in seconds
+✅ Optimize your LinkedIn profile
+✅ Get 20 trending hashtags instantly
+
+It's called AI Growth OS — try it FREE here: [YOUR_LINK]
+
+Let me know if you have questions! 🚀</pre>
+          <button class="cp" style="position:static;margin-top:11px;" onclick="cpEl('ms2',this)">📋 Copy</button></div>
+        <div class="script-box"><div class="sl">🤝 Cold Outreach DM</div><pre id="ms3">Hey [Name]!
+
+Noticed you're in the [NICHE] space — great content btw!
+
+Quick question: are you using any tools to:
+• Write captions & hooks faster?
+• Find the right hashtags?
+• Create reel scripts?
+
+I built something that does all of this with AI in seconds.
+Creators using it save 5+ hours/week.
+
+Want to try it FREE? 🙌 No strings — just want honest feedback!</pre>
+          <button class="cp" style="position:static;margin-top:11px;" onclick="cpEl('ms3',this)">📋 Copy</button></div>
+      </div>
+
+      <!-- ── UPGRADE ── -->
+      <div class="page" id="page-upgrade">
+        <div class="upgrade-wrap">
+          <h2>Unlock Full AI Power</h2>
+          <p>Go PRO — unlimited generations, all platforms, priority AI.</p>
+        </div>
+        <div class="price-card" id="price-card">
+          <div class="plan-badge">⭐ Most Popular</div>
+          <div class="price-amt"><sup>₹</sup>99<span>/month</span></div>
+          <div style="font-size:12.5px;color:var(--text-secondary);margin-top:5px;">Cancel anytime · 7-day money back</div>
+          <ul class="pf-list">
+            <li><div class="ck">✓</div>Unlimited AI generations</li>
+            <li><div class="ck">✓</div>All 8 social platforms</li>
+            <li><div class="ck">✓</div>Full LinkedIn optimization</li>
+            <li><div class="ck">✓</div>Complete reel scripts + scenes</li>
+            <li><div class="ck">✓</div>Profile score + AI rewrite</li>
+            <li><div class="ck">✓</div>Priority AI processing</li>
+            <li><div class="ck">✓</div>Email support</li>
+          </ul>
+          <button class="btn-upg" onclick="doRazorpay()">👑 Upgrade — ₹99/month</button>
+          <div style="text-align:center;margin-top:11px;font-size:11.5px;color:var(--text-muted);">🔒 Powered by Razorpay · Secure SSL</div>
+        </div>
+        <div id="pro-done" style="display:none;text-align:center;padding:30px;"><div style="font-size:50px;margin-bottom:12px;">🎉</div><div style="font-family:'Syne',sans-serif;font-size:24px;font-weight:800;">You're PRO!</div><div style="font-size:14px;color:var(--text-secondary);margin-top:6px;">All features unlocked.</div></div>
+      </div>
+
+    </main>
+  </div>
+</div>
+
+<!-- ══════ PERMISSION MODAL ══════ -->
+<div class="modal-backdrop" id="modal-backdrop">
+  <div class="modal">
+    <div class="modal-header">
+      <div class="modal-platform-bar">
+        <div class="modal-pf-icon" id="modal-icon"></div>
+        <div>
+          <div class="modal-pf-name" id="modal-title">Platform<span id="modal-subtitle">Connect your account</span></div>
+        </div>
+      </div>
+      <div class="modal-close" onclick="closeModal()">✕</div>
+      <div style="font-size:13px;color:var(--text-secondary);line-height:1.5;">
+        AI Growth OS wants to analyze your profile and make it professional. We request the following permissions:
+      </div>
+    </div>
+    <div class="perm-list" id="perm-list"></div>
+    <div class="modal-form">
+      <div style="margin-bottom:11px;">
+        <label class="il" id="handle-label">Your Username / Handle</label>
+        <input type="text" id="modal-handle" class="if" placeholder="@yourusername">
+      </div>
+      <div id="modal-extra-fields"></div>
+      <div class="modal-actions">
+        <button class="btn-allow" onclick="allowAccess()" id="allow-btn">✅ Allow Access & Optimize</button>
+        <button class="btn-deny" onclick="closeModal()">Cancel</button>
+      </div>
+      <div class="modal-safety">🔒 No actual account access · AI analysis only · Your data stays private</div>
+    </div>
+  </div>
+</div>
+
+<!-- Toast -->
+<div class="toast" id="toast"></div>
+
+<script>
+// ══════════════════════════════════════════════════════════
+//  STATE
+// ══════════════════════════════════════════════════════════
+let user = null, apiKey = '', stats = {conn:0,opt:0,posts:0};
+let currentPlatform = null, connectedAccounts = {};
+let allOptimizedText = '';
+
+const DEMO = {email:'demo@growthOS.ai',password:'demo1234',name:'Demo User',plan:'free'};
+
+const PLATFORMS = {
+  instagram: {
+    name:'Instagram', icon:'📸', color:'#e1306c',
+    bg:'linear-gradient(135deg,#f09433,#e6683c,#dc2743,#cc2366,#bc1888)',
+    perms:[
+      {icon:'👤',bg:'rgba(225,48,108,.1)',title:'Read profile bio & info',desc:'Analyze your current bio, username, and profile data'},
+      {icon:'📊',bg:'rgba(124,92,252,.1)',title:'View post performance',desc:'Understand what content works for your audience'},
+      {icon:'#️⃣',bg:'rgba(45,212,191,.1)',title:'Access hashtag data',desc:'Find trending hashtags relevant to your niche'},
+      {icon:'✏️',bg:'rgba(74,222,128,.1)',title:'Generate optimized content',desc:'AI writes a better bio, captions, and hashtag sets'},
+    ],
+    extraFields: `<div style="margin-bottom:11px;"><label class="il">Your Niche</label><input type="text" id="ef-niche" class="if" placeholder="e.g. fitness, digital marketing, lifestyle"></div><div style="margin-bottom:11px;"><label class="il">Your Goal</label><input type="text" id="ef-goal" class="if" placeholder="e.g. get clients, grow following, sell products"></div>`,
+    handleLabel: 'Instagram Username',
+    handlePlaceholder: '@yourhandle'
+  },
+  linkedin: {
+    name:'LinkedIn', icon:'💼', color:'#0077b5',
+    bg:'#0077b5',
+    perms:[
+      {icon:'📋',bg:'rgba(0,119,181,.12)',title:'Read profile & headline',desc:'Analyze your current professional summary and title'},
+      {icon:'🎓',bg:'rgba(124,92,252,.1)',title:'View experience & skills',desc:'Understand your professional background'},
+      {icon:'🤝',bg:'rgba(45,212,191,.1)',title:'Analyze network & connections',desc:'Optimize your connection strategy'},
+      {icon:'✏️',bg:'rgba(74,222,128,.1)',title:'Generate optimized profile',desc:'AI writes headline, About section, and connection messages'},
+    ],
+    extraFields: `<div style="margin-bottom:11px;"><label class="il">Current Role / Title</label><input type="text" id="ef-role" class="if" placeholder="e.g. Marketing Manager, Software Engineer"></div><div style="margin-bottom:11px;"><label class="il">Primary Goal</label><input type="text" id="ef-goal" class="if" placeholder="e.g. attract clients, new job, build authority"></div>`,
+    handleLabel: 'LinkedIn Profile URL or Name',
+    handlePlaceholder: 'linkedin.com/in/yourname'
+  },
+  twitter: {
+    name:'X / Twitter', icon:'🐦', color:'#1da1f2',
+    bg:'#1da1f2',
+    perms:[
+      {icon:'👤',bg:'rgba(29,161,242,.12)',title:'Read bio & profile info',desc:'Analyze your Twitter/X bio and profile details'},
+      {icon:'📈',bg:'rgba(124,92,252,.1)',title:'View tweet performance',desc:'See what content resonates with your audience'},
+      {icon:'🔔',bg:'rgba(45,212,191,.1)',title:'Understand your audience',desc:'Analyze follower interests and engagement patterns'},
+      {icon:'✏️',bg:'rgba(74,222,128,.1)',title:'Optimize profile & threads',desc:'AI rewrites bio and suggests viral thread topics'},
+    ],
+    extraFields: `<div style="margin-bottom:11px;"><label class="il">Your Niche / Topic</label><input type="text" id="ef-niche" class="if" placeholder="e.g. tech, finance, creator economy"></div>`,
+    handleLabel: 'Twitter / X Username',
+    handlePlaceholder: '@yourhandle'
+  },
+  youtube: {
+    name:'YouTube', icon:'▶️', color:'#ff0000',
+    bg:'#ff0000',
+    perms:[
+      {icon:'📺',bg:'rgba(255,0,0,.1)',title:'Read channel info & description',desc:'Analyze your channel description, keywords, and branding'},
+      {icon:'📊',bg:'rgba(124,92,252,.1)',title:'View video performance data',desc:'Understand which videos perform and why'},
+      {icon:'🔍',bg:'rgba(45,212,191,.1)',title:'Access SEO & keyword data',desc:'Find high-ranking keywords for your content'},
+      {icon:'✏️',bg:'rgba(74,222,128,.1)',title:'Optimize channel & descriptions',desc:'AI rewrites channel bio, video descriptions, and SEO'},
+    ],
+    extraFields: `<div style="margin-bottom:11px;"><label class="il">Channel Topic / Niche</label><input type="text" id="ef-niche" class="if" placeholder="e.g. cooking, tech reviews, personal finance"></div><div style="margin-bottom:11px;"><label class="il">Target Audience</label><input type="text" id="ef-aud" class="if" placeholder="e.g. beginners, entrepreneurs, teens"></div>`,
+    handleLabel: 'YouTube Channel Name or URL',
+    handlePlaceholder: 'youtube.com/@yourchannel'
+  },
+  tiktok: {
+    name:'TikTok', icon:'🎵', color:'#ff0050',
+    bg:'linear-gradient(135deg,#010101,#ff0050)',
+    perms:[
+      {icon:'🎵',bg:'rgba(255,0,80,.1)',title:'Read bio & profile data',desc:'Analyze your TikTok bio and profile information'},
+      {icon:'📱',bg:'rgba(124,92,252,.1)',title:'View video performance',desc:'Understand which videos are getting traction'},
+      {icon:'🎶',bg:'rgba(45,212,191,.1)',title:'Access trending sound data',desc:'Find sounds currently boosting reach'},
+      {icon:'✏️',bg:'rgba(74,222,128,.1)',title:'Optimize bio & content strategy',desc:'AI rewrites bio and suggests trending video ideas'},
+    ],
+    extraFields: `<div style="margin-bottom:11px;"><label class="il">Your Niche / Content Type</label><input type="text" id="ef-niche" class="if" placeholder="e.g. dance, comedy, finance, food"></div>`,
+    handleLabel: 'TikTok Username',
+    handlePlaceholder: '@yourhandle'
+  },
+  facebook: {
+    name:'Facebook', icon:'📘', color:'#1877f2',
+    bg:'#1877f2',
+    perms:[
+      {icon:'📄',bg:'rgba(24,119,242,.12)',title:'Read page info & about',desc:'Analyze your Facebook page or profile bio'},
+      {icon:'👥',bg:'rgba(124,92,252,.1)',title:'View audience insights',desc:'Understand your follower demographics'},
+      {icon:'📊',bg:'rgba(45,212,191,.1)',title:'Access post performance',desc:'See what content drives engagement'},
+      {icon:'✏️',bg:'rgba(74,222,128,.1)',title:'Optimize page & posts',desc:'AI rewrites your page bio and suggests content'},
+    ],
+    extraFields: `<div style="margin-bottom:11px;"><label class="il">Page / Business Type</label><input type="text" id="ef-niche" class="if" placeholder="e.g. restaurant, coach, e-commerce brand"></div>`,
+    handleLabel: 'Facebook Page Name or URL',
+    handlePlaceholder: 'facebook.com/yourpage'
+  },
+  pinterest: {
+    name:'Pinterest', icon:'📌', color:'#e60023',
+    bg:'#e60023',
+    perms:[
+      {icon:'📌',bg:'rgba(230,0,35,.1)',title:'Read profile & boards',desc:'Analyze your Pinterest bio and board structure'},
+      {icon:'🖼️',bg:'rgba(124,92,252,.1)',title:'View pin performance',desc:'Understand which pins get the most saves and clicks'},
+      {icon:'🔍',bg:'rgba(45,212,191,.1)',title:'Access keyword data',desc:'Find popular search terms in your niche'},
+      {icon:'✏️',bg:'rgba(74,222,128,.1)',title:'Optimize bio & board names',desc:'AI rewrites your bio and optimizes board names for SEO'},
+    ],
+    extraFields: `<div style="margin-bottom:11px;"><label class="il">Pinterest Niche</label><input type="text" id="ef-niche" class="if" placeholder="e.g. home decor, recipes, fashion, travel"></div>`,
+    handleLabel: 'Pinterest Username',
+    handlePlaceholder: '@yourhandle'
+  },
+  snapchat: {
+    name:'Snapchat', icon:'👻', color:'#fffc00',
+    bg:'#fffc00',
+    perms:[
+      {icon:'👻',bg:'rgba(255,252,0,.1)',title:'Read public profile info',desc:'Analyze your Snapchat public profile and bio'},
+      {icon:'📸',bg:'rgba(124,92,252,.1)',title:'View story performance',desc:'Understand engagement on your public stories'},
+      {icon:'✨',bg:'rgba(45,212,191,.1)',title:'Access Spotlight data',desc:'Find what Spotlight content is trending'},
+      {icon:'✏️',bg:'rgba(74,222,128,.1)',title:'Optimize profile & story ideas',desc:'AI rewrites bio and generates Spotlight video ideas'},
+    ],
+    extraFields: `<div style="margin-bottom:11px;"><label class="il">Content Type</label><input type="text" id="ef-niche" class="if" placeholder="e.g. vlogs, comedy, fashion, travel"></div>`,
+    handleLabel: 'Snapchat Username',
+    handlePlaceholder: 'yourusername'
+  }
+};
+
+// ══════════════════════════════════════════════════════════
+//  AUTH
+// ══════════════════════════════════════════════════════════
+function loadState(){
+  const u=localStorage.getItem('aigos_u'); if(u) user=JSON.parse(u);
+  apiKey=localStorage.getItem('aigos_ak')||'';
+  const s=localStorage.getItem('aigos_s'); if(s) stats=JSON.parse(s);
+  const c=localStorage.getItem('aigos_accounts'); if(c) connectedAccounts=JSON.parse(c);
+}
+function saveStats(){localStorage.setItem('aigos_s',JSON.stringify(stats));}
+function saveAccounts(){localStorage.setItem('aigos_accounts',JSON.stringify(connectedAccounts));}
+
+function authTab(t){
+  document.getElementById('login-form').style.display=t==='login'?'block':'none';
+  document.getElementById('signup-form').style.display=t==='signup'?'block':'none';
+  document.querySelectorAll('.auth-tab').forEach((e,i)=>e.classList.toggle('active',(t==='login'&&i===0)||(t==='signup'&&i===1)));
+}
+
+function doLogin(){
+  const e=document.getElementById('le').value.trim(),p=document.getElementById('lp').value;
+  if(!e||!p) return toast('Please fill all fields','e');
+  const users=JSON.parse(localStorage.getItem('aigos_users')||'[]'); users.push(DEMO);
+  const u=users.find(x=>x.email===e&&x.password===p);
+  if(!u) return toast('Invalid email or password','e');
+  user={email:u.email,name:u.name,plan:u.plan};
+  localStorage.setItem('aigos_u',JSON.stringify(user)); enterApp();
+}
+
+function doSignup(){
+  const n=document.getElementById('sn').value.trim(),e=document.getElementById('se').value.trim(),p=document.getElementById('sp').value;
+  if(!n||!e||!p) return toast('Please fill all fields','e');
+  if(p.length<8) return toast('Password min 8 characters','e');
+  const users=JSON.parse(localStorage.getItem('aigos_users')||'[]');
+  if(users.find(x=>x.email===e)) return toast('Account already exists','e');
+  const nu={email:e,name:n,password:p,plan:'free',createdAt:new Date().toISOString()};
+  users.push(nu); localStorage.setItem('aigos_users',JSON.stringify(users));
+  user={email:e,name:n,plan:'free'};
+  localStorage.setItem('aigos_u',JSON.stringify(user)); enterApp();
+}
+
+function doLogout(){
+  localStorage.removeItem('aigos_u'); user=null;
+  document.getElementById('app').style.display='none';
+  document.getElementById('auth-screen').style.display='flex';
+}
+
+function enterApp(){
+  document.getElementById('auth-screen').style.display='none';
+  document.getElementById('app').style.display='block';
+  updateUserUI(); updateStatsUI(); checkKey(); renderPlatformStatus();
+}
+
+function updateUserUI(){
+  if(!user) return;
+  const ini=user.name.split(' ').map(x=>x[0]).join('').toUpperCase().slice(0,2);
+  document.getElementById('u-av').textContent=ini;
+  document.getElementById('u-nm').textContent=user.name;
+  const pl=document.getElementById('u-pl');
+  pl.textContent=user.plan==='pro'?'⭐ Pro Plan':'Free Plan';
+  pl.className='u-plan'+(user.plan==='pro'?' pro':'');
+  document.getElementById('st-plan').textContent=user.plan==='pro'?'Pro ⭐':'Free';
+  if(user.plan==='pro'){document.getElementById('pro-done').style.display='block';document.getElementById('price-card').style.display='none';}
+}
+
+function updateStatsUI(){
+  stats.conn=Object.keys(connectedAccounts).length;
+  document.getElementById('st-conn').textContent=stats.conn;
+  document.getElementById('st-opt').textContent=stats.opt||0;
+  document.getElementById('st-posts').textContent=stats.posts||0;
+}
+
+function checkKey(){
+  const b=document.getElementById('api-banner');
+  b.style.display=apiKey?'none':'block';
+}
+
+function saveKey(){
+  const v=document.getElementById('api-key-input').value.trim();
+  if(!v||!v.startsWith('sk-ant')) return toast('Enter a valid Claude API key (starts with sk-ant)','e');
+  apiKey=v; localStorage.setItem('aigos_ak',apiKey); checkKey();
+  toast('API key saved! AI features activated ✨','s');
+}
+
+// ══════════════════════════════════════════════════════════
+//  NAVIGATION
+// ══════════════════════════════════════════════════════════
+function goPage(id,el){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.ni').forEach(n=>n.classList.remove('active'));
+  document.getElementById('page-'+id)?.classList.add('active');
+  if(el) el.classList.add('active');
+  if(window.innerWidth<=768){document.getElementById('sidebar').classList.remove('open');document.getElementById('sb-overlay').classList.remove('on');}
+}
+
+function toggleSB(){
+  document.getElementById('sidebar').classList.toggle('open');
+  document.getElementById('sb-overlay').classList.toggle('on');
+}
+
+// ══════════════════════════════════════════════════════════
+//  PLATFORM CONNECT MODAL
+// ══════════════════════════════════════════════════════════
+function renderPlatformStatus(){
+  Object.keys(PLATFORMS).forEach(id=>{
+    const dot=document.getElementById('dot-'+id);
+    const cbtn=document.getElementById('cbtn-'+id);
+    const card=document.querySelector('.platform-card.'+platformClass(id));
+    if(connectedAccounts[id]){
+      if(dot) dot.style.cssText='background:var(--accent-green);box-shadow:0 0 6px var(--accent-green);';
+      if(cbtn){cbtn.textContent='✓ Connected';cbtn.style.background='rgba(74,222,128,.1)';cbtn.style.color='var(--accent-green)';}
+      if(card) card.style.borderColor='rgba(74,222,128,.25)';
+    }
+  });
+}
+
+function platformClass(id){
+  const map={instagram:'ig',linkedin:'li',twitter:'tw',youtube:'yt',tiktok:'tt',facebook:'fb',pinterest:'pi',snapchat:'snap'};
+  return map[id]||id;
+}
+
+function openPermission(platformId){
+  const pf=PLATFORMS[platformId];
+  if(!pf) return;
+  currentPlatform=platformId;
+  
+  // Icon
+  const iconEl=document.getElementById('modal-icon');
+  iconEl.textContent=pf.icon;
+  iconEl.style.cssText=`background:${pf.bg};border-radius:14px;width:44px;height:44px;display:flex;align-items:center;justify-content:center;font-size:22px;`;
+
+  // Title
+  document.getElementById('modal-title').childNodes[0].textContent=pf.name+' ';
+  document.getElementById('modal-subtitle').textContent='Connect your account';
+
+  // Permissions
+  const list=document.getElementById('perm-list');
+  list.innerHTML=pf.perms.map(p=>`
+    <div class="perm-item">
+      <div class="perm-icon" style="background:${p.bg};">${p.icon}</div>
+      <div><div class="perm-title">${p.title}</div><div class="perm-desc">${p.desc}</div></div>
+    </div>`).join('');
+
+  // Handle
+  document.getElementById('handle-label').textContent=pf.handleLabel;
+  document.getElementById('modal-handle').placeholder=pf.handlePlaceholder;
+  document.getElementById('modal-handle').value=connectedAccounts[platformId]?.handle||'';
+
+  // Extra fields
+  document.getElementById('modal-extra-fields').innerHTML=pf.extraFields||'';
+
+  // Prefill if reconnecting
+  if(connectedAccounts[platformId]){
+    document.getElementById('allow-btn').textContent='🔄 Re-Analyze Profile';
+  } else {
+    document.getElementById('allow-btn').textContent='✅ Allow Access & Optimize';
+  }
+
+  document.getElementById('modal-backdrop').classList.add('on');
+}
+
+function closeModal(){
+  document.getElementById('modal-backdrop').classList.remove('on');
+}
+
+async function allowAccess(){
+  const handle=document.getElementById('modal-handle').value.trim();
+  if(!handle) return toast('Please enter your username/handle','e');
+
+  const niche=document.getElementById('ef-niche')?.value.trim()||'';
+  const goal=document.getElementById('ef-goal')?.value.trim()||'';
+  const role=document.getElementById('ef-role')?.value.trim()||'';
+  const aud=document.getElementById('ef-aud')?.value.trim()||'';
+
+  // Save connection info
+  connectedAccounts[currentPlatform]={handle,niche,goal,role,aud,connectedAt:new Date().toISOString()};
+  saveAccounts();
+  stats.conn=Object.keys(connectedAccounts).length;
+  saveStats(); updateStatsUI(); renderPlatformStatus();
+
+  closeModal();
+  toast(`✅ ${PLATFORMS[currentPlatform].name} connected! Analyzing…`,'s');
+
+  // Scroll to results
+  document.getElementById('account-results').classList.remove('on');
+  document.getElementById('account-results').classList.add('on');
+
+  // Set progress to step 3
+  setProgressStep(3);
+
+  // Set hero
+  const pf=PLATFORMS[currentPlatform];
+  const iconEl=document.getElementById('ar-icon');
+  iconEl.textContent=pf.icon;
+  iconEl.style.cssText=`background:${pf.bg};border-radius:14px;width:46px;height:46px;display:flex;align-items:center;justify-content:center;font-size:24px;`;
+  document.getElementById('ar-title').textContent=pf.name+' Profile Optimizer';
+  document.getElementById('ar-handle').textContent='@'+handle.replace('@','');
+  document.getElementById('ar-score-num').textContent='…';
+  document.getElementById('ar-grade').textContent='Analyzing…';
+  document.getElementById('ar-bar').style.width='0%';
+
+  // Scroll to results area
+  document.getElementById('account-results').scrollIntoView({behavior:'smooth',block:'start'});
+
+  await runOptimizer(currentPlatform, handle, niche, goal, role, aud);
+}
+
+async function reOptimize(){
+  if(!currentPlatform||!connectedAccounts[currentPlatform]) return;
+  const a=connectedAccounts[currentPlatform];
+  await runOptimizer(currentPlatform, a.handle, a.niche, a.goal, a.role, a.aud);
+}
+
+async function runOptimizer(platformId, handle, niche, goal, role, aud){
+  if(!apiKey) return toast('Add your Claude API key on the dashboard first','e');
+
+  const pf=PLATFORMS[platformId];
+  setProgressStep(3);
+
+  try {
+    let prompt = buildOptimizerPrompt(platformId, handle, niche, goal, role, aud);
+    const response = await callClaude(prompt);
+
+    // Try parse JSON
+    const clean = response.replace(/```json|```/g,'').trim();
+    let data;
+    try { data=JSON.parse(clean); }
+    catch(e){
+      // Fallback parse
+      data = fallbackParse(response, platformId);
+    }
+
+    displayOptimizerResults(platformId, handle, data, pf);
+    setProgressStep(4);
+    stats.opt=(stats.opt||0)+1; saveStats(); updateStatsUI();
+
+  } catch(e){
+    toast('Optimization error: '+e.message,'e');
+    setProgressStep(2);
+  }
+}
+
+function buildOptimizerPrompt(platformId, handle, niche, goal, role, aud){
+  const baseContext = `Platform: ${PLATFORMS[platformId].name}
+Handle: @${handle.replace('@','')}
+${niche?'Niche: '+niche:''}
+${goal?'Goal: '+goal:''}
+${role?'Role: '+role:''}
+${aud?'Target Audience: '+aud:''}`;
+
+  const prompts={
+    instagram: `You are an expert Instagram growth strategist. Analyze and optimize this Instagram profile:
+${baseContext}
+
+Return ONLY valid JSON (no markdown, no explanation):
+{
+  "score": 62,
+  "grade": "Needs Improvement",
+  "overview": "2-3 sentence analysis of current profile state and what AI detected about their positioning",
+  "before_bio": "Example current-style bio they likely have based on their niche (show typical mistakes)",
+  "after_bio": "Fully optimized Instagram bio with emojis, value prop, CTA, keywords — max 150 chars",
+  "optimized": {
+    "Bio": "Full optimized bio text here",
+    "Name Field": "First Last | Keyword Rich Title",
+    "Link in Bio Text": "🔗 [What the link in bio should say]",
+    "Story Highlight Names": "Name1 | Name2 | Name3 | Name4 | Name5",
+    "Post Caption Formula": "Hook formula specific to their niche",
+    "Top Hashtags": "#tag1 #tag2 #tag3 #tag4 #tag5 #tag6 #tag7 #tag8 #tag9 #tag10"
+  },
+  "issues": [
+    {"severity":"high","text":"Issue description 1","fix":"How to fix it"},
+    {"severity":"high","text":"Issue 2","fix":"Fix 2"},
+    {"severity":"medium","text":"Issue 3","fix":"Fix 3"},
+    {"severity":"medium","text":"Issue 4","fix":"Fix 4"},
+    {"severity":"low","text":"Issue 5","fix":"Fix 5"}
+  ],
+  "actions": [
+    {"icon":"✍️","title":"Rewrite Bio","text":"Update your bio to the optimized version above — do it today"},
+    {"icon":"📸","title":"Update Profile Photo","text":"Use a bright, clear headshot — smile, face takes 60%+ of frame"},
+    {"icon":"#️⃣","title":"Hashtag Strategy","text":"Use the 3-tier hashtag mix: 5 high, 5 medium, 5 niche per post"},
+    {"icon":"🎬","title":"Reel Frequency","text":"Post 4-5 Reels/week minimum for 90 days to trigger the algorithm"},
+    {"icon":"🔗","title":"Link in Bio Tool","text":"Use Linktree or Beacons — include a lead magnet for email capture"},
+    {"icon":"📅","title":"Posting Schedule","text":"Post at 7am, 12pm, or 7pm in your audience's timezone"}
+  ]
+}`,
+    linkedin: `You are an expert LinkedIn profile optimizer. Analyze and optimize this LinkedIn profile:
+${baseContext}
+
+Return ONLY valid JSON:
+{
+  "score": 55,
+  "grade": "Good — Needs Polish",
+  "overview": "2-3 sentence analysis of LinkedIn profile state and positioning",
+  "before_bio": "Example weak LinkedIn headline + about section based on their role",
+  "after_bio": "Optimized headline + first 2 sentences of About section showing the transformation",
+  "optimized": {
+    "Headline": "Keyword-rich LinkedIn headline — max 220 chars, value-focused",
+    "About Section": "Full LinkedIn About section — 200-250 words, story-driven, ends with CTA",
+    "Connection Message": "Short 280-char connection request — personal, specific, no pitch",
+    "Featured Section": "What to put in Featured: free resource, top post, case study idea",
+    "Skills to Add": "Skill1 | Skill2 | Skill3 | Skill4 | Skill5 | Skill6",
+    "Content Pillars": "Topic1 | Topic2 | Topic3 — post about these 3 topics weekly"
+  },
+  "issues": [
+    {"severity":"high","text":"Issue 1","fix":"Fix 1"},
+    {"severity":"high","text":"Issue 2","fix":"Fix 2"},
+    {"severity":"medium","text":"Issue 3","fix":"Fix 3"},
+    {"severity":"medium","text":"Issue 4","fix":"Fix 4"},
+    {"severity":"low","text":"Issue 5","fix":"Fix 5"}
+  ],
+  "actions": [
+    {"icon":"🏷️","title":"Update Headline","text":"Copy the optimized headline above — include keywords for discoverability"},
+    {"icon":"📖","title":"Rewrite About","text":"Paste the new About section — it follows the problem → solution → CTA formula"},
+    {"icon":"📸","title":"Professional Photo","text":"Use a high-contrast headshot with a clean background"},
+    {"icon":"🌟","title":"Add Featured Section","text":"Pin your best content, case study, or free resource"},
+    {"icon":"🤝","title":"Connection Strategy","text":"Connect with 10 ideal clients daily using the message template above"},
+    {"icon":"✍️","title":"Post Weekly","text":"Share 3 posts/week using your content pillars to build authority"}
+  ]
+}`,
+    twitter: `You are an expert Twitter/X growth strategist. Optimize this profile:
+${baseContext}
+
+Return ONLY valid JSON:
+{
+  "score": 58,
+  "grade": "Average — Big Growth Potential",
+  "overview": "2-3 sentence analysis",
+  "before_bio": "Typical weak Twitter bio for this niche",
+  "after_bio": "Optimized Twitter bio — punchy, keyword-rich, with CTA, max 160 chars",
+  "optimized": {
+    "Bio": "Optimized Twitter/X bio — under 160 chars, clear value prop + CTA",
+    "Name Display": "Name + 1 keyword/emoji that defines you",
+    "Pinned Tweet Idea": "What to pin — a thread, bold claim, or proof tweet",
+    "Thread Topic 1": "Viral thread idea specific to their niche",
+    "Thread Topic 2": "Second viral thread idea",
+    "Daily Tweet Formula": "Tweet structure formula for their niche"
+  },
+  "issues": [{"severity":"high","text":"Issue","fix":"Fix"},{"severity":"medium","text":"Issue","fix":"Fix"},{"severity":"low","text":"Issue","fix":"Fix"}],
+  "actions": [
+    {"icon":"✍️","title":"Rewrite Bio","text":"Use the optimized bio above for instant profile improvement"},
+    {"icon":"📌","title":"Pin a Thread","text":"Write and pin a 10-tweet thread on your niche expertise"},
+    {"icon":"🔁","title":"Tweet Daily","text":"Post 1-3 tweets daily using the formula above"},
+    {"icon":"🤝","title":"Engage First","text":"Reply to 10 accounts in your niche daily before posting"},
+    {"icon":"📊","title":"Track Analytics","text":"Check Twitter Analytics weekly — double down on top performers"},
+    {"icon":"🎯","title":"Target Audience","text":"Follow and engage your ideal audience segment daily"}
+  ]
+}`,
+  youtube: `You are a YouTube channel optimization expert. Optimize this channel:
+${baseContext}
+
+Return ONLY valid JSON:
+{
+  "score": 50,
+  "grade": "Needs SEO Work",
+  "overview": "2-3 sentence analysis of channel optimization state",
+  "before_bio": "Typical weak YouTube channel description",
+  "after_bio": "SEO-optimized channel description — keyword-rich, includes links, CTA",
+  "optimized": {
+    "Channel Description": "Full optimized YouTube channel description — 300-500 chars, keyword-rich, CTA",
+    "Channel Keywords": "keyword1, keyword2, keyword3, keyword4, keyword5, keyword6, keyword7",
+    "Video Title Formula": "Formula for clickable video titles in their niche",
+    "Thumbnail Strategy": "What makes great thumbnails for their content type",
+    "End Screen CTA": "Subscribe CTA script for end of videos",
+    "About Section": "Full About tab text — who you are, what you post, subscribe CTA"
+  },
+  "issues": [{"severity":"high","text":"Issue","fix":"Fix"},{"severity":"medium","text":"Issue","fix":"Fix"},{"severity":"low","text":"Issue","fix":"Fix"}],
+  "actions": [
+    {"icon":"🔍","title":"SEO Keywords","text":"Add the keyword list to your channel settings"},
+    {"icon":"📝","title":"Update Description","text":"Use the optimized channel description above"},
+    {"icon":"🎨","title":"Consistent Thumbnails","text":"Use same font, colors, and face placement in all thumbnails"},
+    {"icon":"📅","title":"Upload Schedule","text":"Post 1-2 videos/week consistently — algorithm rewards consistency"},
+    {"icon":"📌","title":"Playlist Strategy","text":"Group videos into playlists — boosts session time and rankings"},
+    {"icon":"🔔","title":"End Screens","text":"Add subscribe + next video end screen to every upload"}
+  ]
+}`,
+  tiktok: `You are a TikTok growth expert. Optimize this profile:
+${baseContext}
+
+Return ONLY valid JSON:
+{
+  "score": 60,
+  "grade": "Average — Viral Potential Untapped",
+  "overview": "2-3 sentence analysis",
+  "before_bio": "Typical TikTok bio for this niche showing common mistakes",
+  "after_bio": "Optimized TikTok bio — short, punchy, niche-clear, with CTA, max 80 chars",
+  "optimized": {
+    "Bio": "Optimized TikTok bio — max 80 chars, clear niche + value + CTA",
+    "Username Tip": "How to optimize the username for this niche",
+    "Video Hook Formula": "First 2-second hook formula for their niche",
+    "Trending Sound Strategy": "How to find and use trending sounds for reach",
+    "Posting Schedule": "Optimal posting frequency and times",
+    "Stitch & Duet Strategy": "How to use Stitch/Duet for viral growth"
+  },
+  "issues": [{"severity":"high","text":"Issue","fix":"Fix"},{"severity":"medium","text":"Issue","fix":"Fix"},{"severity":"low","text":"Issue","fix":"Fix"}],
+  "actions": [
+    {"icon":"✍️","title":"Update Bio","text":"Use the 80-char optimized bio above — clarity beats cleverness"},
+    {"icon":"🎵","title":"Use Trending Sounds","text":"Check TikTok Creative Center daily for trending audio"},
+    {"icon":"⚡","title":"Hook in 2 Seconds","text":"Your hook must stop scroll in the first 2 seconds — use the formula above"},
+    {"icon":"📅","title":"Post 1-3x Daily","text":"TikTok rewards volume — post 1-3 times daily for 30 days"},
+    {"icon":"🔄","title":"Stitch Viral Videos","text":"Stitch trending videos in your niche with your unique take"},
+    {"icon":"💬","title":"Reply with Videos","text":"Reply to comments with video replies — massive reach hack"}
+  ]
+}`,
+  facebook: `You are a Facebook marketing expert. Optimize this profile/page:
+${baseContext}
+
+Return ONLY valid JSON:
+{
+  "score": 52,
+  "grade": "Needs Modernization",
+  "overview": "2-3 sentence analysis",
+  "before_bio": "Typical weak Facebook page description",
+  "after_bio": "Optimized Facebook page description with value prop, keywords, and CTA",
+  "optimized": {
+    "Page Description": "Optimized Facebook page About section — clear, keyword-rich, has CTA",
+    "Call to Action Button": "Best CTA button type for their goal",
+    "Cover Photo Text": "What text to overlay on the cover photo",
+    "Pinned Post Idea": "What to pin at top of page",
+    "Content Mix": "30% educational | 30% entertaining | 20% inspiring | 20% promotional",
+    "Posting Frequency": "Optimal Facebook posting schedule"
+  },
+  "issues": [{"severity":"high","text":"Issue","fix":"Fix"},{"severity":"medium","text":"Issue","fix":"Fix"},{"severity":"low","text":"Issue","fix":"Fix"}],
+  "actions": [
+    {"icon":"📄","title":"Update About Section","text":"Use the optimized description above with your keywords"},
+    {"icon":"🖼️","title":"Professional Cover Photo","text":"Use 851x315px cover with your brand colors and value prop"},
+    {"icon":"📌","title":"Pin Welcome Post","text":"Create and pin a welcome video or post explaining who you help"},
+    {"icon":"📢","title":"Facebook Reels","text":"Facebook is pushing Reels hard — post 3-4 per week for organic reach"},
+    {"icon":"👥","title":"Join Groups","text":"Engage in 5 niche Facebook groups daily — builds authority and reach"},
+    {"icon":"📅","title":"Consistent Schedule","text":"Post at 9am, 1pm, or 3pm Wednesday-Friday for best reach"}
+  ]
+}`,
+  pinterest: `You are a Pinterest SEO and growth expert. Optimize this profile:
+${baseContext}
+
+Return ONLY valid JSON:
+{
+  "score": 48,
+  "grade": "Needs SEO Work",
+  "overview": "2-3 sentence analysis of Pinterest profile and SEO state",
+  "before_bio": "Typical unoptimized Pinterest bio",
+  "after_bio": "SEO-optimized Pinterest bio — 160 chars, keyword-rich, niche-clear",
+  "optimized": {
+    "Bio": "Optimized Pinterest bio — 160 chars, packed with searchable keywords + CTA",
+    "Board Names": "Board 1 Name | Board 2 Name | Board 3 Name | Board 4 Name | Board 5 Name",
+    "Board Descriptions": "Formula for writing keyword-rich board descriptions",
+    "Pin Title Formula": "How to write high-ranking pin titles",
+    "Pin Description": "Formula for SEO-optimized pin descriptions",
+    "Posting Strategy": "How many pins per day and best boards to post to"
+  },
+  "issues": [{"severity":"high","text":"Issue","fix":"Fix"},{"severity":"medium","text":"Issue","fix":"Fix"},{"severity":"low","text":"Issue","fix":"Fix"}],
+  "actions": [
+    {"icon":"🔍","title":"Keyword Research","text":"Use Pinterest search bar — type your niche and note autocomplete suggestions"},
+    {"icon":"📌","title":"Optimize Board Names","text":"Rename boards to exact keyword phrases people search"},
+    {"icon":"🖼️","title":"Pin Design","text":"Use 2:3 ratio (1000x1500px), bold fonts, minimal text on image"},
+    {"icon":"📅","title":"Schedule Pins","text":"Pin 5-10 times daily using Tailwind — consistency drives traffic"},
+    {"icon":"🔗","title":"Link to Content","text":"Every pin should link to your website, blog, or sales page"},
+    {"icon":"📊","title":"Pinterest Analytics","text":"Check monthly analytics — double down on top performing pin styles"}
+  ]
+}`,
+  snapchat: `You are a Snapchat public profile growth expert. Optimize this profile:
+${baseContext}
+
+Return ONLY valid JSON:
+{
+  "score": 45,
+  "grade": "Early Stage — Big Opportunity",
+  "overview": "2-3 sentence analysis",
+  "before_bio": "Typical empty or weak Snapchat public profile bio",
+  "after_bio": "Optimized Snapchat public profile bio — personality-driven, clear niche, add-me CTA",
+  "optimized": {
+    "Bio": "Optimized Snapchat bio — fun, personality-driven, niche-clear, CTA to subscribe",
+    "Story Strategy": "What types of Stories to post daily for growth",
+    "Spotlight Strategy": "How to create Spotlight videos that earn and go viral",
+    "Snap Map Strategy": "How to use Snap Map for local/niche discovery",
+    "Consistency Plan": "Ideal daily Snapchat activity plan",
+    "Cross-Promotion": "How to promote Snapchat on other platforms"
+  },
+  "issues": [{"severity":"high","text":"Issue","fix":"Fix"},{"severity":"medium","text":"Issue","fix":"Fix"},{"severity":"low","text":"Issue","fix":"Fix"}],
+  "actions": [
+    {"icon":"✍️","title":"Set Up Public Profile","text":"Enable Creator profile if not done — unlocks analytics and subscriber counts"},
+    {"icon":"🎬","title":"Post to Spotlight","text":"Create 3-5 Spotlight videos weekly — they pay creators and boost reach"},
+    {"icon":"📸","title":"Daily Stories","text":"Post 5-10 Stories daily — authentic, behind-the-scenes content wins"},
+    {"icon":"🔗","title":"Share Snapcode","text":"Share your Snapcode on Instagram, TikTok, and Twitter bio"},
+    {"icon":"💬","title":"Engage DMs","text":"Reply to every snap DM — high engagement signals to algorithm"},
+    {"icon":"🎯","title":"Niche Content","text":"Stick to 1 content niche for 30 days to build a dedicated audience"}
+  ]
+}`
+  };
+  return prompts[platformId]||prompts.instagram;
+}
+
+function fallbackParse(text, platformId){
+  return {
+    score:62, grade:'Good — Room to Improve',
+    overview:'AI analyzed your '+PLATFORMS[platformId].name+' profile and found several key opportunities to improve your professional presence and reach.',
+    before_bio:'Current profile lacks clear value proposition and CTA.',
+    after_bio:'AI-optimized version coming — check the Optimized Profile tab.',
+    optimized:{'Optimized Bio':'See full analysis above','Strategy':'Complete optimization applied'},
+    issues:[
+      {severity:'high',text:'Missing clear value proposition in bio',fix:'State who you help and what result they get in first line'},
+      {severity:'high',text:'No call-to-action in profile',fix:'Add a CTA directing visitors to take a specific action'},
+      {severity:'medium',text:'Inconsistent posting schedule',fix:'Create a content calendar and post at consistent times'},
+      {severity:'low',text:'Profile photo could be stronger',fix:'Use a professional, bright, face-forward photo'}
+    ],
+    actions:[
+      {icon:'✍️',title:'Rewrite Bio',text:'Update bio with clear niche, value, and CTA'},
+      {icon:'📅',title:'Posting Schedule',text:'Post consistently 4-5x per week'},
+      {icon:'📊',title:'Track Analytics',text:'Review analytics weekly and double down on what works'},
+      {icon:'🎯',title:'Define Niche',text:'Narrow your content to one specific topic area'}
+    ]
+  };
+}
+
+function displayOptimizerResults(platformId, handle, data, pf){
+  const score=Math.min(100,Math.max(0,parseInt(data.score)||60));
+  
+  // Hero
+  document.getElementById('ar-score-num').textContent=score;
+  document.getElementById('ar-grade').textContent=data.grade||'Analyzed';
+  setTimeout(()=>{document.getElementById('ar-bar').style.width=score+'%';},100);
+
+  // Color code score
+  const scoreEl=document.getElementById('ar-score-num');
+  scoreEl.style.background=score>=80?'linear-gradient(135deg,#4ade80,#2dd4bf)':
+    score>=60?'linear-gradient(135deg,#fbbf24,#f97316)':'linear-gradient(135deg,#f87171,#ec4899)';
+  scoreEl.style['-webkit-background-clip']='text';
+  scoreEl.style['-webkit-text-fill-color']='transparent';
+
+  // Overview
+  document.getElementById('ar-overview').textContent=data.overview||'';
+  document.getElementById('ar-before').textContent=data.before_bio||'(Current profile analyzed)';
+  document.getElementById('ar-after').textContent=data.after_bio||'See Optimized Profile tab →';
+
+  // Optimized content
+  const optContainer=document.getElementById('ar-optimized-content');
+  optContainer.innerHTML='';
+  allOptimizedText='';
+  if(data.optimized){
+    Object.entries(data.optimized).forEach(([key,val])=>{
+      allOptimizedText+=`\n\n── ${key} ──\n${val}`;
+      const div=document.createElement('div');
+      div.className='ob';
+      div.innerHTML=`<div class="olabel">${key}</div><div class="otext">${escHtml(val)}</div><button class="cp" onclick="cpText2('${escHtml(val).replace(/'/g,"\\'")}',this)">📋 Copy</button>`;
+      optContainer.appendChild(div);
+    });
+  }
+
+  // Issues
+  const issueList=document.getElementById('ar-issues-list');
+  issueList.innerHTML='';
+  (data.issues||[]).forEach(issue=>{
+    const color=issue.severity==='high'?'#f87171':issue.severity==='medium'?'#fbbf24':'#4ade80';
+    const li=document.createElement('li');
+    li.innerHTML=`<div class="issue-dot" style="background:${color};"></div><div><strong style="color:var(--text-primary);">${escHtml(issue.text)}</strong><div style="font-size:12px;margin-top:2px;">💡 ${escHtml(issue.fix||'')}</div></div>`;
+    issueList.appendChild(li);
+  });
+
+  // Actions
+  const actionCards=document.getElementById('ar-action-cards');
+  actionCards.innerHTML='';
+  (data.actions||[]).forEach(a=>{
+    const div=document.createElement('div');
+    div.className='ac';
+    div.innerHTML=`<div class="ac-icon">${a.icon||'⚡'}</div><div class="ac-title">${escHtml(a.title||'')}</div><div class="ac-text">${escHtml(a.text||'')}</div>`;
+    actionCards.appendChild(div);
+  });
+
+  toast(`${pf.name} optimized! Score: ${score}/100`,'s');
+}
+
+function setProgressStep(n){
+  for(let i=1;i<=4;i++){
+    const el=document.getElementById('ps'+i);
+    if(!el) continue;
+    if(i<n){el.className='ps-dot done';el.textContent='✓';}
+    else if(i===n){el.className='ps-dot active';el.textContent=String(i);}
+    else{el.className='ps-dot pending';el.textContent=String(i);}
+  }
+}
+
+function switchTab(id,el){
+  document.querySelectorAll('.stab').forEach(t=>t.classList.remove('active'));
+  document.querySelectorAll('.result-section').forEach(r=>r.classList.remove('on'));
+  if(el) el.classList.add('active');
+  const rs=document.getElementById('rs-'+id);
+  if(rs) rs.classList.add('on');
+}
+
+function copyAllOptimized(){
+  navigator.clipboard.writeText(allOptimizedText.trim());
+  toast('All optimized content copied!','s');
+}
+
+// ══════════════════════════════════════════════════════════
+//  CLAUDE API
+// ══════════════════════════════════════════════════════════
+async function callClaude(prompt, sys=''){
+  if(!apiKey){toast('Add your Claude API key on the dashboard','e');throw new Error('No API key');}
+  const body={model:'claude-sonnet-4-20250514',max_tokens:1500,messages:[{role:'user',content:prompt}]};
+  if(sys) body.system=sys;
+  const r=await fetch('https://api.anthropic.com/v1/messages',{method:'POST',headers:{'Content-Type':'application/json','x-api-key':apiKey,'anthropic-version':'2023-06-01','anthropic-dangerous-direct-browser-access':'true'},body:JSON.stringify(body)});
+  if(!r.ok){const e=await r.json();throw new Error(e.error?.message||'API error');}
+  const d=await r.json();
+  return d.content?.[0]?.text||'';
+}
+
+function showL(id){document.getElementById(id+'-load').classList.add('on');document.getElementById(id+'-out').classList.remove('on');}
+function hideL(id){document.getElementById(id+'-load').classList.remove('on');}
+function showO(id){document.getElementById(id+'-out').classList.add('on');}
+
+// ══════════════════════════════════════════════════════════
+//  AI TOOLS
+// ══════════════════════════════════════════════════════════
+async function genBio(){
+  const niche=document.getElementById('bio-niche').value.trim(),goal=document.getElementById('bio-goal').value.trim(),aud=document.getElementById('bio-aud').value.trim();
+  if(!niche||!goal) return toast('Fill niche and goal','e');
+  showL('bio');
+  try{
+    const r=await callClaude(`Create high-converting Instagram bio for:\nNiche: ${niche}\nGoal: ${goal}${aud?'\nAudience: '+aud:''}\n\nFormat:\nBIO:\n[150-char bio with emojis and CTA]\n\nWHY IT WORKS:\n[3-4 sentences explaining the strategy]`);
+    const bm=r.match(/BIO:\s*([\s\S]*?)(?=WHY IT WORKS:|$)/i),wm=r.match(/WHY IT WORKS:\s*([\s\S]*?)$/i);
+    document.getElementById('bio-res').textContent=(bm?.[1]||r).trim();
+    document.getElementById('bio-why').textContent=(wm?.[1]||'').trim();
+    stats.posts=(stats.posts||0)+1;saveStats();updateStatsUI();
+    hideL('bio');showO('bio');
+  }catch(e){hideL('bio');toast(e.message,'e');}
+}
+
+async function genPost(){
+  const topic=document.getElementById('pt-topic').value.trim(),niche=document.getElementById('pt-niche').value.trim(),tone=document.getElementById('pt-tone').value;
+  if(!topic) return toast('Enter a topic','e');
+  showL('post');
+  try{
+    const r=await callClaude(`Create viral Instagram post:\nTopic: ${topic}\nNiche: ${niche||'general'}\nTone: ${tone}\n\nHOOK:\n[1 line scroll-stopper]\n\nCAPTION:\n[150-300 word caption with emojis]\n\nHASHTAGS:\n[15 hashtags]\n\nCTA:\n[Strong call to action]`);
+    const ex=(l,n)=>{const re=new RegExp(l+':\\s*([\\s\\S]*?)(?='+n+':|$)','i');return(r.match(re)?.[1]||'').trim();};
+    document.getElementById('pt-hook').textContent=ex('HOOK','CAPTION');
+    document.getElementById('pt-cap').textContent=ex('CAPTION','HASHTAGS');
+    document.getElementById('pt-hash').textContent=ex('HASHTAGS','CTA');
+    document.getElementById('pt-cta').textContent=ex('CTA','ZZEND');
+    stats.posts=(stats.posts||0)+1;saveStats();updateStatsUI();
+    hideL('post');showO('post');
+  }catch(e){hideL('post');toast(e.message,'e');}
+}
+
+async function genLinkedIn(){
+  const role=document.getElementById('li-role').value.trim(),ind=document.getElementById('li-ind').value.trim(),goal=document.getElementById('li-goal').value.trim(),skills=document.getElementById('li-skills').value.trim();
+  if(!role||!goal) return toast('Fill role and goal','e');
+  showL('li');
+  try{
+    const r=await callClaude(`Optimize LinkedIn for:\nRole: ${role}\nIndustry: ${ind||'general'}\nGoal: ${goal}\nSkills: ${skills||'not specified'}\n\nHEADLINE:\n[220-char keyword-rich headline]\n\nABOUT:\n[200-250 word About section, story-driven, ends with CTA]\n\nCONNECTION MESSAGE:\n[Under 300 chars, personalized connection request]`);
+    const ex=(l,n)=>{const re=new RegExp(l+':\\s*([\\s\\S]*?)(?='+n+':|$)','i');return(r.match(re)?.[1]||'').trim();};
+    document.getElementById('li-head').textContent=ex('HEADLINE','ABOUT');
+    document.getElementById('li-about').textContent=ex('ABOUT','CONNECTION MESSAGE');
+    document.getElementById('li-conn').textContent=ex('CONNECTION MESSAGE','ZZEND');
+    hideL('li');showO('li');
+  }catch(e){hideL('li');toast(e.message,'e');}
+}
+
+async function genHashtags(){
+  const topic=document.getElementById('ht-topic').value.trim(),niche=document.getElementById('ht-niche').value.trim();
+  if(!topic) return toast('Enter a topic','e');
+  showL('ht');
+  try{
+    const r=await callClaude(`Generate 20 Instagram hashtags for topic: ${topic}, niche: ${niche||'general'}\n\nReturn ONLY valid JSON:\n{"high":["#tag1","#tag2","#tag3","#tag4","#tag5","#tag6","#tag7"],"medium":["#tag8","#tag9","#tag10","#tag11","#tag12","#tag13"],"low":["#tag14","#tag15","#tag16","#tag17","#tag18","#tag19","#tag20"],"strategy":"2-3 sentence tip on how to use this mix"}`);
+    const clean=r.replace(/```json|```/g,'').trim();
+    const data=JSON.parse(clean);
+    const cont=document.getElementById('ht-chips');
+    cont.innerHTML='';
+    (data.high||[]).forEach(h=>{const c=document.createElement('div');c.className='hc h';c.textContent=h;c.onclick=()=>{navigator.clipboard.writeText(h);toast('Copied!','s');};cont.appendChild(c);});
+    (data.medium||[]).forEach(h=>{const c=document.createElement('div');c.className='hc m';c.textContent=h;c.onclick=()=>{navigator.clipboard.writeText(h);toast('Copied!','s');};cont.appendChild(c);});
+    (data.low||[]).forEach(h=>{const c=document.createElement('div');c.className='hc l';c.textContent=h;c.onclick=()=>{navigator.clipboard.writeText(h);toast('Copied!','s');};cont.appendChild(c);});
+    document.getElementById('ht-strat').textContent=data.strategy||'';
+    hideL('ht');showO('ht');
+  }catch(e){hideL('ht');toast('Error: '+e.message,'e');}
+}
+
+function cpAllHashtags(){
+  const chips=document.querySelectorAll('#ht-chips .hc');
+  navigator.clipboard.writeText(Array.from(chips).map(c=>c.textContent).join(' '));
+  toast('All hashtags copied!','s');
+}
+
+async function genReel(){
+  const topic=document.getElementById('rl-topic').value.trim(),dur=document.getElementById('rl-dur').value,goal=document.getElementById('rl-goal').value.trim();
+  if(!topic) return toast('Enter reel topic','e');
+  showL('rl');
+  try{
+    const r=await callClaude(`Viral Instagram Reel script:\nTopic: ${topic}\nDuration: ${dur}s\nGoal: ${goal||'go viral'}\n\nHOOK:\n[First 3-second spoken hook]\n\nFULL SCRIPT:\n[Complete ${dur}s word-for-word script]\n\nSCENES:\nScene 1: [description]\nScene 2: [description]\nScene 3: [description]\nScene 4: [description]\nScene 5: [description]\n\nTEXT OVERLAYS:\n[5-6 overlays with timestamps]\n\nCTA:\n[End call-to-action]`);
+    const ex=(l,n)=>{const re=new RegExp(l+':\\s*([\\s\\S]*?)(?='+n+':|$)','i');return(r.match(re)?.[1]||'').trim();};
+    document.getElementById('rl-hook').textContent=ex('HOOK','FULL SCRIPT');
+    document.getElementById('rl-script').textContent=ex('FULL SCRIPT','SCENES');
+    document.getElementById('rl-overlays').textContent=ex('TEXT OVERLAYS','CTA');
+    document.getElementById('rl-cta').textContent=ex('CTA','ZZEND');
+    const sceneTxt=ex('SCENES','TEXT OVERLAYS');
+    const sc=document.getElementById('rl-scenes'); sc.innerHTML='';
+    sceneTxt.split('\n').filter(l=>l.trim()).forEach((line,i)=>{
+      const d=document.createElement('div');
+      d.style.cssText='background:var(--bg-raised);border:1px solid var(--border);border-radius:10px;padding:11px 13px;';
+      d.innerHTML=`<div style="font-size:10px;font-weight:700;color:var(--accent-purple);text-transform:uppercase;letter-spacing:1px;margin-bottom:5px;">Scene ${i+1}</div><div style="font-size:12.5px;color:var(--text-secondary);line-height:1.5;">${escHtml(line.replace(/^Scene \d+:\s*/i,'').trim())}</div>`;
+      sc.appendChild(d);
+    });
+    stats.posts=(stats.posts||0)+1;saveStats();updateStatsUI();
+    hideL('rl');showO('rl');
+  }catch(e){hideL('rl');toast(e.message,'e');}
+}
+
+async function genScore(){
+  const bio=document.getElementById('sc-bio').value.trim(),niche=document.getElementById('sc-niche').value.trim();
+  if(!bio) return toast('Paste your Instagram bio','e');
+  showL('sc');
+  try{
+    const r=await callClaude(`Score this Instagram bio:\nBio: "${bio}"\nNiche: ${niche||'not specified'}\n\nReturn ONLY valid JSON:\n{"score":62,"grade":"Needs Work","summary":"1 sentence assessment","strengths":"✅ point1\\n✅ point2\\n✅ point3","improvements":"⚠️ improvement1\\n⚠️ improvement2\\n⚠️ improvement3","rewrite":"Full rewritten bio scoring 90+"}`);
+    const clean=r.replace(/```json|```/g,'').trim();
+    const data=JSON.parse(clean);
+    const score=Math.min(100,Math.max(0,parseInt(data.score)||50));
+    document.getElementById('sc-num').textContent=score;
+    document.getElementById('sc-grade').textContent=data.grade||'';
+    document.getElementById('sc-summary').textContent=data.summary||'';
+    document.getElementById('sc-strengths').textContent=data.strengths||'';
+    document.getElementById('sc-improve').textContent=data.improvements||'';
+    document.getElementById('sc-rewrite').textContent=data.rewrite||'';
+    hideL('sc');showO('sc');
+    setTimeout(()=>{
+      const circ=document.getElementById('sc-ring');
+      circ.style.strokeDashoffset=283-(score/100)*283;
+      circ.style.stroke=score>=80?'#4ade80':score>=60?'#f97316':'#e24b4a';
+    },120);
+  }catch(e){hideL('sc');toast('Error: '+e.message,'e');}
+}
+
+// ══════════════════════════════════════════════════════════
+//  PAYMENT
+// ══════════════════════════════════════════════════════════
+function doRazorpay(){
+  if(!user) return toast('Please sign in first','e');
+  if(typeof Razorpay==='undefined') return toast('Payment gateway loading — try again shortly','e');
+  const opts={
+    key:'rzp_test_YOUR_KEY_HERE', // Replace with your Razorpay key
+    amount:9900,currency:'INR',name:'AI Growth OS',description:'Pro Plan — Monthly',
+    prefill:{email:user.email,name:user.name},
+    theme:{color:'#7c5cfc'},
+    handler:function(r){upgradePro(r.razorpay_payment_id);},
+    modal:{ondismiss:()=>toast('Payment cancelled','e')}
+  };
+  const rzp=new Razorpay(opts);
+  rzp.on('payment.failed',(r)=>toast('Payment failed: '+r.error.description,'e'));
+  rzp.open();
+}
+
+function upgradePro(payId){
+  user.plan='pro'; localStorage.setItem('aigos_u',JSON.stringify(user));
+  const users=JSON.parse(localStorage.getItem('aigos_users')||'[]');
+  const idx=users.findIndex(u=>u.email===user.email);
+  if(idx!==-1){users[idx].plan='pro';localStorage.setItem('aigos_users',JSON.stringify(users));}
+  updateUserUI();
+  document.getElementById('price-card').style.display='none';
+  document.getElementById('pro-done').style.display='block';
+  toast('🎉 Welcome to Pro! ID: '+payId,'s');
+}
+
+// ══════════════════════════════════════════════════════════
+//  UTILS
+// ══════════════════════════════════════════════════════════
+function cpText(id,btn){
+  navigator.clipboard.writeText(document.getElementById(id).textContent).then(()=>{
+    btn.textContent='✅ Copied!';btn.classList.add('ok');
+    setTimeout(()=>{btn.textContent='📋 Copy';btn.classList.remove('ok');},2000);
+  });
+}
+
+function cpText2(text,btn){
+  navigator.clipboard.writeText(text).then(()=>{
+    btn.textContent='✅ Copied!';btn.classList.add('ok');
+    setTimeout(()=>{btn.textContent='📋 Copy';btn.classList.remove('ok');},2000);
+  });
+}
+
+function cpEl(id,btn){
+  navigator.clipboard.writeText(document.getElementById(id).textContent).then(()=>{
+    btn.textContent='✅ Copied!';btn.classList.add('ok');
+    setTimeout(()=>{btn.textContent='📋 Copy';btn.classList.remove('ok');},2000);
+  });
+}
+
+function escHtml(str){
+  if(!str) return '';
+  return String(str).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+}
+
+let _tt;
+function toast(msg,type='e'){
+  const t=document.getElementById('toast');
+  t.textContent=(type==='e'?'⚠️ ':'✅ ')+msg;
+  t.className='toast '+type;
+  clearTimeout(_tt);
+  _tt=setTimeout(()=>{t.className='toast';},3800);
+}
+
+// ══════════════════════════════════════════════════════════
+//  INIT
+// ══════════════════════════════════════════════════════════
+loadState();
+if(user) enterApp();
+</script>
+</body>
+</html>
